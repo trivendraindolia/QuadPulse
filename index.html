@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuadPulse — 2027 Mind, Body, Career & AI Habit Tracker</title>
+  <meta name="description" content="Track Mind, Body, Career & AI habits with Fluid Liquid Glass UI, Daily Pulse scoring, Streak Badges, Daily AI Arsenal, and Life Improvement Hub." />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: "class" };</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg-base: #eef3fb;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-inner: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 14px 38px -14px rgba(15, 23, 42, 0.12), 0 2px 10px -2px rgba(15, 23, 42, 0.05);
+      --input-bg: rgba(255, 255, 255, 0.82);
+      --input-border: rgba(148, 163, 184, 0.35);
+      --divider: rgba(148, 163, 184, 0.22);
+      --sticky-bg: rgba(255, 255, 255, 0.92);
+      --tab-active-bg: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      --tab-active-text: #ffffff;
+    }
+
+    html.dark {
+      --bg-base: #060a14;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(15, 23, 42, 0.56);
+      --glass-bg-strong: rgba(15, 23, 42, 0.78);
+      --glass-inner: rgba(30, 41, 59, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.65), 0 2px 12px -2px rgba(0, 0, 0, 0.4);
+      --input-bg: rgba(15, 23, 42, 0.72);
+      --input-border: rgba(148, 163, 184, 0.24);
+      --divider: rgba(148, 163, 184, 0.16);
+      --sticky-bg: rgba(15, 23, 42, 0.94);
+      --tab-active-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      --tab-active-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+
+    /* Fluid Liquid Aurora Background */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(72px);
+      opacity: 0.42;
+      animation: floatLiquid 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    html.dark .liquid-blob {
+      opacity: 0.26;
+      filter: blur(88px);
+    }
+
+    .blob-1 {
+      width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+      top: -12%; left: -8%;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.65), rgba(251, 113, 133, 0.05) 70%);
+      animation-duration: 19s;
+    }
+    .blob-2 {
+      width: 46vw; height: 46vw; max-width: 600px; max-height: 600px;
+      top: -10%; right: -10%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.65), rgba(99, 102, 241, 0.05) 70%);
+      animation-duration: 23s;
+      animation-delay: -5s;
+    }
+    .blob-3 {
+      width: 42vw; height: 42vw; max-width: 540px; max-height: 540px;
+      bottom: -14%; right: 8%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.6), rgba(52, 211, 153, 0.05) 70%);
+      animation-duration: 21s;
+      animation-delay: -9s;
+    }
+    .blob-4 {
+      width: 38vw; height: 38vw; max-width: 480px; max-height: 480px;
+      bottom: -10%; left: 6%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.55), rgba(251, 191, 36, 0.05) 70%);
+      animation-duration: 25s;
+      animation-delay: -13s;
+    }
+
+    @keyframes floatLiquid {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(3%, 4%, 0) scale(1.07); }
+      100% { transform: translate3d(-3%, 2%, 0) scale(0.96); }
+    }
+
+    /* Liquid Glass Surfaces */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-highlight);
+    }
+
+    .glass-inner {
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight);
+    }
+
+    .glass-pill {
+      background: var(--glass-inner);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), var(--glass-highlight);
+    }
+
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-primary);
+    }
+    .glass-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .border-div { border-color: var(--divider); }
+    .sticky-cell { background: var(--sticky-bg); backdrop-filter: blur(12px); }
+
+    .habit-dot-cell {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+    }
+    .habit-dot-cell:hover { transform: scale(1.12); }
+    .habit-dot-cell:active { transform: scale(0.9); }
+
+    .custom-scroll::-webkit-scrollbar { height: 7px; width: 7px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.12); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+    .tab-active {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-text) !important;
+      box-shadow: 0 6px 18px -4px rgba(99, 102, 241, 0.4);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.24s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-12">
+
+  <!-- Fluid Liquid Aurora Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-blob blob-1"></div>
+    <div class="liquid-blob blob-2"></div>
+    <div class="liquid-blob blob-3"></div>
+    <div class="liquid-blob blob-4"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3">
+    <div class="max-w-7xl mx-auto glass-strong rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand + Creative QuadPulse SVG Logo -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl glass-inner flex items-center justify-center shrink-0 p-1 shadow-sm" aria-label="QuadPulse Logo">
+          <svg viewBox="0 0 48 48" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="qpRose" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FB7185"/>
+                <stop offset="1" stop-color="#E11D48"/>
+              </linearGradient>
+              <linearGradient id="qpAmber" x1="24" y1="4" x2="44" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FBBF24"/>
+                <stop offset="1" stop-color="#EA580C"/>
+              </linearGradient>
+              <linearGradient id="qpEmerald" x1="4" y1="24" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34D399"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="qpViolet" x1="24" y1="24" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#6D28D9"/>
+              </linearGradient>
+              <linearGradient id="qpPulse" x1="10" y1="24" x2="38" y2="24" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+                <stop offset="0.5" stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#F8FAFC" stop-opacity="0.95"/>
+              </linearGradient>
+            </defs>
+            <!-- 4 Liquid Quadrant Petals (Mind, Body, Career, AI) -->
+            <rect x="4" y="4" width="18.5" height="18.5" rx="7" fill="url(#qpRose)" opacity="0.92"/>
+            <rect x="25.5" y="4" width="18.5" height="18.5" rx="7" fill="url(#qpAmber)" opacity="0.92"/>
+            <rect x="4" y="25.5" width="18.5" height="18.5" rx="7" fill="url(#qpEmerald)" opacity="0.92"/>
+            <rect x="25.5" y="25.5" width="18.5" height="18.5" rx="7" fill="url(#qpViolet)" opacity="0.92"/>
+            <!-- Specular Glass Sheen -->
+            <path d="M9 7.5H18" stroke="white" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M30.5 7.5H39" stroke="white" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Central Pulse Core -->
+            <circle cx="24" cy="24" r="11" fill="#0F172A" fill-opacity="0.72"/>
+            <path d="M13 24H18.2L20.8 18L24.5 30L27.6 21.2L29.8 24H35" stroke="url(#qpPulse)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="brandTitle" class="font-extrabold text-sm sm:text-base tracking-tight text-main truncate">QuadPulse</h1>
+            <span id="yearBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full glass-inner text-sub">2027</span>
+          </div>
+          <p id="userSubtitle" class="text-[11px] text-muted truncate hidden sm:block">Mind 20% · Body 20% · Career 50% · AI 10%</p>
+        </div>
+      </div>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 glass-inner p-1 rounded-xl" aria-label="Main navigation">
+        <button data-tab="today" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Today
+        </button>
+        <button data-tab="month" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Month
+        </button>
+        <button data-tab="year" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Year
+        </button>
+        <button data-tab="arsenal" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Arsenal
+        </button>
+        <button data-tab="growth" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i> Growth
+        </button>
+        <button data-tab="guide" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Rules
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnThemeToggle" class="p-2 rounded-xl glass-pill hover:scale-105 text-main transition" title="Toggle Dark / Light Mode" aria-label="Toggle Dark or Light Mode">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+        <button id="btnShareCard" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5" title="Share score card or app">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+        <button id="btnCustomize" class="p-2 rounded-xl glass-pill hover:scale-105 text-main transition" title="Customize habits, profile & backup" aria-label="Customize settings">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5">
+
+    <!-- ==================== VIEW: TODAY ==================== -->
+    <section id="view-today" class="view-section fade-in space-y-5">
+      <!-- Top Hero Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Date & Pulse Card -->
+        <div class="lg:col-span-8 glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-muted">Daily Check-in</p>
+              <h2 id="todayHeading" class="text-xl sm:text-2xl font-extrabold text-main mt-0.5">Friday, January 1, 2027</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnPrevDay" class="p-2 rounded-xl glass-pill text-main transition hover:scale-105" title="Previous day" aria-label="Previous day">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <input id="todayDatePicker" type="date" class="px-3 py-1.5 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-400" />
+              <button id="btnNextDay" class="p-2 rounded-xl glass-pill text-main transition hover:scale-105" title="Next day" aria-label="Next day">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Pulse Bar -->
+          <div class="glass-inner rounded-2xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Daily Pulse</span>
+                <span id="todayGreenBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">0 / 8</span>
+              </div>
+              <span id="todayPulseHint" class="text-xs font-medium text-muted">Hit 5+ habits to turn today green</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-400/20 overflow-hidden p-0.5">
+              <div id="todayPulseBar" class="h-full rounded-full transition-all duration-300 bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-muted font-medium">
+              <span>0</span>
+              <span class="text-emerald-500 font-bold">5+ Green Day</span>
+              <span>8 / 8</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Month Score + Streak Snapshot -->
+        <div class="lg:col-span-4 glass rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span id="todayMonthLabel" class="text-xs font-bold uppercase tracking-wider text-muted">January Score</span>
+            <button id="btnGoToMonth" class="text-xs font-semibold text-violet-500 hover:text-violet-400 flex items-center gap-1">
+              Full Grid <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-2.5">
+              <span id="todayMonthScore" class="text-4xl sm:text-5xl font-black tracking-tight text-main">0%</span>
+              <span id="todayMonthGrade" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide">NOT STARTED</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> <span id="todayStreakVal">0</span>d Streak
+            </span>
+            <span class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+              <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Best <span id="todayBestStreakVal">0</span>d
+            </span>
+          </div>
+          <div id="todayMiniAreaBars" class="grid grid-cols-4 gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Daily Habits Checklist by Area -->
+      <div id="todayHabitsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Daily Journal Note + Streak Badges Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Daily Journal Note -->
+        <div class="lg:col-span-7 glass rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+                <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-extrabold text-sm text-main">Daily Journal Note</h3>
+                <p id="journalDateLabel" class="text-[11px] text-muted">Reflection for Jan 1, 2027</p>
+              </div>
+            </div>
+            <button id="btnToggleJournalHistory" class="px-2.5 py-1 rounded-xl glass-pill text-[11px] font-bold text-sub hover:text-main flex items-center gap-1">
+              <i data-lucide="history" class="w-3.5 h-3.5"></i> Past Notes (<span id="journalCountBadge">0</span>)
+            </button>
+          </div>
+
+          <!-- Mood Selector -->
+          <div class="flex flex-wrap items-center gap-1.5" id="moodSelector">
+            <button data-mood="focused" class="mood-btn px-3 py-1 rounded-full text-xs font-semibold glass-inner text-sub transition">🔥 Focused</button>
+            <button data-mood="energized" class="mood-btn px-3 py-1 rounded-full text-xs font-semibold glass-inner text-sub transition">⚡ Energized</button>
+            <button data-mood="steady" class="mood-btn px-3 py-1 rounded-full text-xs font-semibold glass-inner text-sub transition">😌 Steady</button>
+            <button data-mood="low" class="mood-btn px-3 py-1 rounded-full text-xs font-semibold glass-inner text-sub transition">😴 Low Energy</button>
+          </div>
+
+          <textarea id="dailyJournalInput" rows="3" placeholder="Log one win from today, a lesson learned, or tomorrow's #1 Depth priority..." class="w-full rounded-2xl p-3.5 glass-input text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-400 resize-none"></textarea>
+
+          <!-- Collapsible Journal History -->
+          <div id="journalHistoryPanel" class="hidden pt-2 border-t border-div space-y-2 max-h-48 overflow-y-auto custom-scroll"></div>
+        </div>
+
+        <!-- Streak & Mastery Badges -->
+        <div class="lg:col-span-5 glass rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                <i data-lucide="award" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <h3 class="font-extrabold text-sm text-main">Streak & Mastery Badges</h3>
+                <p id="badgeProgressText" class="text-[11px] text-muted">0 / 8 unlocked</p>
+              </div>
+            </div>
+          </div>
+          <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Compact AI Arsenal Bridge Card -->
+      <div class="glass rounded-3xl p-5 sm:p-6 border-l-4 border-l-violet-500">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <button id="btnAiMonthlyToggle" class="mt-0.5 w-11 h-11 rounded-2xl flex items-center justify-center border-2 transition-all shrink-0" aria-label="Toggle monthly AI arsenal habit">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-600 dark:text-violet-300">AI · <span id="aiWeightBadge">10%</span></span>
+                <span id="aiMonthTag" class="text-xs font-semibold text-muted">January Monthly Goal (1 tick/month)</span>
+              </div>
+              <h3 id="aiHabitTitle" class="text-base font-bold text-main mt-1">New AI Tool Added to Arsenal</h3>
+              <p class="text-xs text-muted mt-0.5">Explore daily curated AI tools for your role in the <strong>AI Arsenal</strong> tab—adopting a tool automatically ticks this pillar.</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:items-end gap-2 shrink-0">
+            <button id="btnOpenArsenalFromToday" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Explore Daily AI Arsenal
+            </button>
+            <input id="aiToolNote" type="text" placeholder="Adopted tool note (optional)..." class="w-full sm:w-56 px-3 py-1.5 rounded-xl glass-input text-xs font-medium focus:outline-none focus:ring-2 focus:ring-violet-400" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <p class="text-xs text-muted">Everything saves automatically on this device. No account needed.</p>
+        <div class="flex items-center gap-2">
+          <button id="btnLoadDemo" class="px-3 py-1.5 rounded-xl glass-pill hover:scale-105 text-xs font-semibold text-main transition flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5 text-violet-500"></i> Load Sample Week
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: MONTH GRID ==================== -->
+    <section id="view-month" class="view-section hidden fade-in space-y-5">
+      <div class="glass rounded-2xl p-2 flex items-center gap-1.5 overflow-x-auto custom-scroll" id="monthSelectorBar"></div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <div class="xl:col-span-9 space-y-4 min-w-0">
+          <!-- Daily Pulse Chart -->
+          <div class="glass rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 id="monthGridTitle" class="text-lg sm:text-xl font-extrabold text-main">JANUARY 2027</h2>
+                <p class="text-xs text-muted">Click any cell to toggle a dot ● · 5+ habits in a day turns that date green</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-semibold">
+                <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-300 bg-emerald-500/15 px-2.5 py-1 rounded-full">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span id="monthGreenDaysCount">0</span> Green Days
+                </span>
+              </div>
+            </div>
+            <div class="relative h-40 w-full">
+              <canvas id="dailyPulseChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Interactive Dot Matrix Table -->
+          <div class="glass rounded-3xl p-3 sm:p-4 overflow-hidden">
+            <div class="overflow-x-auto custom-scroll pb-2">
+              <table class="w-full border-collapse select-none" id="monthMatrixTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="xl:col-span-3 space-y-4">
+          <div class="glass rounded-3xl p-5 text-center">
+            <p id="sideMonthName" class="text-[11px] font-bold uppercase tracking-wider text-muted">JANUARY · OVERALL SCORE</p>
+            <div id="sideMonthScore" class="text-5xl font-black text-main my-2">0%</div>
+            <div id="sideMonthGrade" class="inline-block text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wide">NOT STARTED</div>
+          </div>
+
+          <div class="glass rounded-3xl p-4 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-muted px-1">By Area</h3>
+            <div id="sideAreaList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="glass rounded-3xl p-4 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-muted px-1">Week by Week</h3>
+            <div id="sideWeekList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: YEAR VIEW ==================== -->
+    <section id="view-year" class="view-section hidden fade-in space-y-5">
+      <div class="glass rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-muted">Annual Overview</p>
+          <h2 id="yearViewHeading" class="text-2xl sm:text-3xl font-black text-main mt-0.5">2027 Year Score</h2>
+          <p class="text-xs text-muted mt-1">Average across all 12 months · Click any month below to open its tracker</p>
+        </div>
+        <div class="flex items-center gap-4 glass-inner px-5 py-3.5 rounded-2xl">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Year Score</p>
+            <p id="yearOverallScore" class="text-4xl font-black text-main leading-none mt-1">0%</p>
+          </div>
+          <div class="h-10 w-px bg-slate-400/30"></div>
+          <div>
+            <span id="yearOverallGrade" class="inline-block text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wide">NOT STARTED</span>
+            <p id="yearGreenTotal" class="text-xs font-semibold text-emerald-500 mt-1.5">0 Green Days in 2027</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="yearAreaCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 glass rounded-3xl p-5">
+          <h3 class="text-sm font-extrabold text-main mb-3">12-Month Score Trend</h3>
+          <div class="relative h-72 w-full">
+            <canvas id="yearTrendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 glass rounded-3xl p-5 overflow-hidden">
+          <h3 class="text-sm font-extrabold text-main mb-3">Month-by-Month Breakdown</h3>
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead>
+                <tr class="border-b border-div text-muted uppercase text-[10px] tracking-wider">
+                  <th class="py-2 pr-2 font-bold">Month</th>
+                  <th class="py-2 px-1.5 font-bold text-rose-500 text-right">Mind</th>
+                  <th class="py-2 px-1.5 font-bold text-amber-500 text-right">Body</th>
+                  <th class="py-2 px-1.5 font-bold text-emerald-500 text-right">Career</th>
+                  <th class="py-2 px-1.5 font-bold text-violet-500 text-right">AI</th>
+                  <th class="py-2 pl-2 font-bold text-main text-right">Total</th>
+                </tr>
+              </thead>
+              <tbody id="yearMonthTableBody" class="divide-y divide-slate-400/15"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: AI ARSENAL (DAILY CURATED & MONETIZABLE) ==================== -->
+    <section id="view-arsenal" class="view-section hidden fade-in space-y-5">
+      <!-- Arsenal Hero & Monetization Banner -->
+      <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">Daily Updated Directory</span>
+              <span id="arsenalCountPill" class="text-[11px] font-bold text-muted">0 Tools · 0 In Your Arsenal</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-main mt-1">AI Arsenal Hub</h2>
+            <p class="text-xs sm:text-sm text-sub mt-0.5">Curated daily AI tools tailored by role—compare uses & advantages, adopt tools to unlock your 10% AI pillar, or feature partner tools.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnAddAiTool" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Daily Tool
+            </button>
+            <button id="btnSponsorTool" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="megaphone" class="w-4 h-4"></i> Sponsor / List Tool
+            </button>
+            <button id="btnExportArsenal" class="p-2 rounded-xl glass-pill text-main hover:scale-105 transition" title="Export AI Arsenal JSON">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+            <label class="p-2 rounded-xl glass-pill text-main hover:scale-105 transition cursor-pointer" title="Import Daily AI Arsenal JSON">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <input id="inputImportArsenal" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Persona Selector + Search + Filter -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+          <div id="personaFilterBar" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 md:pb-0"></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative flex-1 md:w-56">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="arsenalSearch" type="text" placeholder="Search tools or uses..." class="w-full pl-8 pr-3 py-1.5 rounded-xl glass-input text-xs font-medium focus:outline-none focus:ring-2 focus:ring-violet-400" />
+            </div>
+            <button id="btnFilterAdopted" class="px-3 py-1.5 rounded-xl glass-pill text-xs font-bold text-sub transition whitespace-nowrap">
+              My Arsenal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Tools Grid -->
+      <div id="arsenalToolsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW: GROWTH HUB (LIFE IMPROVEMENT RESOURCES) ==================== -->
+    <section id="view-growth" class="view-section hidden fade-in space-y-5">
+      <!-- AI Analytics Daily Picks Banner -->
+      <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+                <i data-lucide="brain-circuit" class="w-3 h-3"></i> AI Analytics · Daily Refresh
+              </span>
+              <span id="growthDateBadge" class="text-[11px] font-bold text-muted">Today's Picks</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-main mt-1">Life Improvement Hub</h2>
+            <p id="growthAiInsight" class="text-xs sm:text-sm text-sub mt-0.5">Curated books, podcasts & Indian + Global creators refreshed daily based on your weakest pillar.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnRefreshGrowthPicks" class="px-3.5 py-2 rounded-xl glass-pill text-main hover:scale-105 text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-500"></i> Refresh Picks
+            </button>
+            <button id="btnAddGrowthRes" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Resource
+            </button>
+          </div>
+        </div>
+
+        <!-- Today's Top 3 AI-Picked Spotlight Cards -->
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted">Today's AI-Picked Spotlight (Auto-rotated daily)</p>
+          <div id="growthDailySpotlight" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div id="growthCatFilterBar" class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-1 md:pb-0"></div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="growthRegionSelect" class="px-3 py-1.5 rounded-xl glass-input text-xs font-bold focus:outline-none">
+              <option value="all">All Creators</option>
+              <option value="indian">Indian Creators</option>
+              <option value="global">Global Creators</option>
+            </select>
+            <select id="growthTypeSelect" class="px-3 py-1.5 rounded-xl glass-input text-xs font-bold focus:outline-none">
+              <option value="all">All Formats</option>
+              <option value="Book">Books</option>
+              <option value="Podcast">Podcasts</option>
+              <option value="YouTube">YouTube</option>
+            </select>
+            <button id="btnGrowthSavedOnly" class="px-3 py-1.5 rounded-xl glass-pill text-xs font-bold text-sub transition">
+              Saved (<span id="growthSavedCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Resource Grid -->
+      <div id="growthResourcesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW: GUIDE / RULES ==================== -->
+    <section id="view-guide" class="view-section hidden fade-in space-y-5">
+      <div class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-violet-500">How It Works</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-main mt-1">3 Simple Steps to Win Your Year</h2>
+          </div>
+          <button id="btnStartTracking" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold transition">
+            Go to Today's Check-in
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="glass-inner rounded-2xl p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-rose-500/15 text-rose-500 font-black text-xs items-center justify-center mb-2">1</span>
+            <h3 class="font-bold text-sm text-main">Show Up Daily</h3>
+            <p class="text-xs text-sub mt-1">Open the <strong>Today</strong> tab before sleep, tap completed habits, and jot a quick daily journal note.</p>
+          </div>
+          <div class="glass-inner rounded-2xl p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 font-black text-xs items-center justify-center mb-2">2</span>
+            <h3 class="font-bold text-sm text-main">Build Green Streaks</h3>
+            <p class="text-xs text-sub mt-1">Completing <strong>5 or more</strong> of the 8 daily habits turns that date green and builds your streak badges.</p>
+          </div>
+          <div class="glass-inner rounded-2xl p-4">
+            <span class="inline-flex w-7 h-7 rounded-lg bg-violet-500/15 text-violet-500 font-black text-xs items-center justify-center mb-2">3</span>
+            <h3 class="font-bold text-sm text-main">Go Past 100%</h3>
+            <p class="text-xs text-sub mt-1">Exceed your <strong>Body</strong> or <strong>Career</strong> weekly targets to push past 100% toward <strong>Superhuman (150%+)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
+          <!-- Area Weights & Weekly Targets -->
+          <div class="glass-inner rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm sm:text-base text-main tracking-tight">Area Weights & Weekly Targets</h3>
+              <span class="text-[11px] font-bold text-muted">100% Total</span>
+            </div>
+            <div class="divide-y divide-slate-400/15">
+              <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                <span class="mt-1 w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300">Mind</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300">20% · Cap 100%</span>
+                  </div>
+                  <p class="text-xs text-sub mt-1 leading-relaxed">20-min Walk, Attention (Focus), and Reading — all 7 days/week.</p>
+                </div>
+              </div>
+              <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                <span class="mt-1 w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">Body</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300">20% · Bonus &gt;100%</span>
+                  </div>
+                  <p class="text-xs text-sub mt-1 leading-relaxed">Fitness 3 days, Good Sleep 5 days, Clean Food 5 days. Extra days count.</p>
+                </div>
+              </div>
+              <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                <span class="mt-1 w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">Career</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">50% · Bonus &gt;100%</span>
+                  </div>
+                  <p class="text-xs text-sub mt-1 leading-relaxed">Depth (core work) 5 days, Breadth (new skill / side hustle) 2 days.</p>
+                </div>
+              </div>
+              <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                <span class="mt-1 w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-300">AI Arsenal</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300">10% · 1 / Month</span>
+                  </div>
+                  <p class="text-xs text-sub mt-1 leading-relaxed">Explore daily curated AI tools for your role and adopt at least 1 tool each month.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What Your Grade Means -->
+          <div class="glass-inner rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm sm:text-base text-main tracking-tight">What Your Grade Means</h3>
+              <span class="text-[11px] font-bold text-muted">6 Tiers</span>
+            </div>
+            <div class="divide-y divide-slate-400/15">
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-amber-400/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-amber-700 dark:text-amber-300">SUPERHUMAN</p>
+                    <p class="text-[11px] text-muted truncate">Far beyond your weekly targets</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-200 tabular-nums shrink-0">150%+</span>
+              </div>
+
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sky-500 ring-4 ring-sky-500/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-sky-700 dark:text-sky-300">OVERACHIEVER</p>
+                    <p class="text-[11px] text-muted truncate">You did more than planned</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-800 dark:text-sky-200 tabular-nums shrink-0">101–149%</span>
+              </div>
+
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-emerald-700 dark:text-emerald-300">TARGET ACHIEVED</p>
+                    <p class="text-[11px] text-muted truncate">Hit every target you set</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 tabular-nums shrink-0">100%</span>
+              </div>
+
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-indigo-500/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-indigo-700 dark:text-indigo-300">STRONG</p>
+                    <p class="text-[11px] text-muted truncate">Very close to full target</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 tabular-nums shrink-0">75–99%</span>
+              </div>
+
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 ring-4 ring-yellow-500/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-yellow-700 dark:text-yellow-300">ON TRACK</p>
+                    <p class="text-[11px] text-muted truncate">Keeping up (≥ 50% of due so far)</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-yellow-500/15 text-yellow-800 dark:text-yellow-200 tabular-nums shrink-0">&lt; 75%</span>
+              </div>
+
+              <div class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20 shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold tracking-wide text-rose-700 dark:text-rose-300">YOU NEED TO WORK HARD</p>
+                    <p class="text-[11px] text-muted truncate">Fallen behind pace</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-800 dark:text-rose-200 tabular-nums shrink-0">&lt; 75%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="lg:hidden fixed bottom-3 left-3 right-3 z-30 glass-strong rounded-2xl p-1.5 flex items-center justify-around" aria-label="Mobile navigation">
+    <button data-tab="today" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="check-circle-2" class="w-4 h-4"></i> Today
+    </button>
+    <button data-tab="month" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="calendar-days" class="w-4 h-4"></i> Month
+    </button>
+    <button data-tab="year" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Year
+    </button>
+    <button data-tab="arsenal" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="sparkles" class="w-4 h-4"></i> AI Tools
+    </button>
+    <button data-tab="growth" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="flame" class="w-4 h-4"></i> Growth
+    </button>
+    <button data-tab="guide" class="nav-tab flex-1 py-2 rounded-xl text-[10px] font-bold flex flex-col items-center gap-0.5 transition">
+      <i data-lucide="book-open" class="w-4 h-4"></i> Rules
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: ADD / EDIT DAILY AI TOOL ==================== -->
+  <div id="modalAiTool" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="glass-strong rounded-3xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-div flex items-center justify-between">
+        <div>
+          <h3 id="aiToolModalTitle" class="font-extrabold text-base text-main">Add Daily AI Tool</h3>
+          <p class="text-xs text-muted">Curate tools by persona with uses, advantages & affiliate links</p>
+        </div>
+        <button id="btnCloseAiTool" class="p-2 rounded-xl hover:bg-slate-500/10 text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-3.5 text-xs">
+        <input type="hidden" id="editToolId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="toolNameInput" class="block font-bold text-sub mb-1">Tool Name *</label>
+            <input id="toolNameInput" type="text" placeholder="e.g., Cursor AI" class="w-full px-3 py-2 rounded-xl glass-input font-semibold" />
+          </div>
+          <div>
+            <label for="toolCategoryInput" class="block font-bold text-sub mb-1">Category</label>
+            <input id="toolCategoryInput" type="text" placeholder="e.g., Coding, Video, Research" class="w-full px-3 py-2 rounded-xl glass-input font-semibold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="toolPricingInput" class="block font-bold text-sub mb-1">Pricing</label>
+            <select id="toolPricingInput" class="w-full px-3 py-2 rounded-xl glass-input font-semibold">
+              <option value="Free">Free</option>
+              <option value="Freemium" selected>Freemium</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+          <div>
+            <label for="toolDateInput" class="block font-bold text-sub mb-1">Daily Pick Date</label>
+            <input id="toolDateInput" type="date" class="w-full px-3 py-2 rounded-xl glass-input font-semibold" />
+          </div>
+          <div class="flex items-end pb-1.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-amber-600 dark:text-amber-300">
+              <input id="toolSponsoredInput" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+              Featured / Sponsored
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <span class="block font-bold text-sub mb-1.5">Target Personas (who is this for?)</span>
+          <div id="toolPersonasCheckboxes" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label for="toolUseInput" class="block font-bold text-sub mb-1">Primary Use Case *</label>
+          <input id="toolUseInput" type="text" placeholder="What problem does it solve?" class="w-full px-3 py-2 rounded-xl glass-input font-medium" />
+        </div>
+
+        <div>
+          <label for="toolProsInput" class="block font-bold text-sub mb-1">Key Advantages (one per line)</label>
+          <textarea id="toolProsInput" rows="3" placeholder="Saves 5+ hours/week&#10;Free tier is generous&#10;Works on mobile & desktop" class="w-full px-3 py-2 rounded-xl glass-input font-medium resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-div">
+          <div>
+            <label for="toolUrlInput" class="block font-bold text-sub mb-1">Affiliate / Referral URL</label>
+            <input id="toolUrlInput" type="url" placeholder="https://tool.com/?ref=yourcode" class="w-full px-3 py-2 rounded-xl glass-input font-medium" />
+          </div>
+          <div>
+            <label for="toolCouponInput" class="block font-bold text-sub mb-1">Promo / Coupon Code (optional)</label>
+            <input id="toolCouponInput" type="text" placeholder="e.g., QUADPULSE20" class="w-full px-3 py-2 rounded-xl glass-input font-semibold uppercase" />
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-div flex items-center justify-between gap-2">
+        <button id="btnDeleteAiTool" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-bold hover:bg-rose-500/25 transition">
+          Delete Tool
+        </button>
+        <div class="ml-auto flex gap-2">
+          <button id="btnSaveAiTool" class="px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold shadow-sm transition">
+            Save Tool
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SPONSOR / LIST A TOOL (REVENUE) ==================== -->
+  <div id="modalSponsor" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="glass-strong rounded-3xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-div flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-main">Feature Your AI Tool</h3>
+          <p class="text-xs text-muted">Reach builders, students & creators daily</p>
+        </div>
+        <button id="btnCloseSponsor" class="p-2 rounded-xl hover:bg-slate-500/10 text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="glass-inner rounded-2xl p-4 space-y-2">
+          <p class="font-extrabold text-sm text-main">Monetization & Listing Tiers</p>
+          <div class="flex items-center justify-between py-1 border-b border-div">
+            <span class="font-semibold text-sub">Standard Directory Listing</span>
+            <span class="font-extrabold text-emerald-500">Affiliate / Rev-Share</span>
+          </div>
+          <div class="flex items-center justify-between py-1 border-b border-div">
+            <span class="font-semibold text-sub">Featured Partner Spotlight</span>
+            <span class="font-extrabold text-amber-500">Sponsored Placement</span>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <span class="font-semibold text-sub">Daily Pick + Custom Promo Code</span>
+            <span class="font-extrabold text-violet-500">Top-of-Feed Badge</span>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="font-bold text-sub">Curator Contact / Submission Link</p>
+          <div class="flex items-center gap-2">
+            <input id="sponsorContactDisplay" type="text" readonly class="flex-1 px-3 py-2 rounded-xl glass-input font-semibold text-xs" />
+            <button id="btnCopySponsorContact" class="px-3 py-2 rounded-xl bg-violet-600 text-white font-bold text-xs shrink-0">Copy</button>
+          </div>
+          <p class="text-[11px] text-muted">Update your contact email, WhatsApp, or sponsorship link anytime in Settings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOMIZE & BACKUP ==================== -->
+  <div id="modalCustomize" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="glass-strong rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-div flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-main">Customize & Data Backup</h3>
+          <p class="text-xs text-muted">Tailor profile, weights, habits, sponsor link & backups</p>
+        </div>
+        <button id="btnCloseCustomize" class="p-2 rounded-xl hover:bg-slate-500/10 text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="inputAppName" class="block text-xs font-bold text-sub mb-1">App / Workspace Name</label>
+            <input id="inputAppName" type="text" class="w-full px-3 py-2 rounded-xl glass-input text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-400" placeholder="QuadPulse" />
+          </div>
+          <div>
+            <label for="inputYear" class="block text-xs font-bold text-sub mb-1">Tracking Year</label>
+            <select id="inputYear" class="w-full px-3 py-2 rounded-xl glass-input text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-400">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="inputSponsorContact" class="block text-xs font-bold text-sub mb-1">Sponsor / Listing Contact (Email, Website, or Form URL)</label>
+          <input id="inputSponsorContact" type="text" class="w-full px-3 py-2 rounded-xl glass-input text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-400" placeholder="mailto:you@yourdomain.com or https://yourform.com" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sub">Area Weights (must total 100%)</span>
+            <span id="weightTotalBadge" class="text-xs font-extrabold text-emerald-500">Total: 100%</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+              <label for="wMind" class="text-[11px] font-bold text-rose-500">Mind %</label>
+              <input id="wMind" type="number" min="0" max="100" class="weight-input w-full mt-1 px-2 py-1 rounded-lg glass-input text-sm font-bold" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <label for="wBody" class="text-[11px] font-bold text-amber-500">Body %</label>
+              <input id="wBody" type="number" min="0" max="100" class="weight-input w-full mt-1 px-2 py-1 rounded-lg glass-input text-sm font-bold" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <label for="wCareer" class="text-[11px] font-bold text-emerald-500">Career %</label>
+              <input id="wCareer" type="number" min="0" max="100" class="weight-input w-full mt-1 px-2 py-1 rounded-lg glass-input text-sm font-bold" />
+            </div>
+            <div class="p-2.5 rounded-xl bg-violet-500/10 border border-violet-500/20">
+              <label for="wAi" class="text-[11px] font-bold text-violet-500">AI %</label>
+              <input id="wAi" type="number" min="0" max="100" class="weight-input w-full mt-1 px-2 py-1 rounded-lg glass-input text-sm font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-sub mb-2">Habit Labels & Weekly Targets (days/week)</span>
+          <div id="customHabitsList" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-div space-y-3">
+          <span class="block text-xs font-bold text-sub">Backup, Transfer & Reset</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportJson" class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-violet-600 text-white text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Full Backup
+            </button>
+            <label class="px-3 py-2 rounded-xl glass-pill text-main text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import Backup
+              <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btnResetPreset" class="px-3 py-2 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset 2027 Defaults
+            </button>
+            <button id="btnClearDataPrompt" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear All Ticks
+            </button>
+          </div>
+          <div id="clearConfirmBox" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-rose-600 dark:text-rose-300">Erase all logged ticks & journal notes?</span>
+            <div class="flex gap-1.5">
+              <button id="btnCancelClear" class="px-2.5 py-1 rounded-lg glass-pill text-xs font-semibold text-sub">Cancel</button>
+              <button id="btnConfirmClear" class="px-2.5 py-1 rounded-lg bg-rose-600 text-xs font-bold text-white">Yes, Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-div flex items-center justify-end gap-2">
+        <button id="btnSaveCustomize" class="px-5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold shadow-sm transition">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SHARE PROGRESS CARD ==================== -->
+  <div id="modalShare" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="glass-strong rounded-3xl w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-4 border-b border-div flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-main">Share Your Score Card</h3>
+          <p class="text-xs text-muted">Download a clean PNG card or copy your summary</p>
+        </div>
+        <button id="btnCloseShare" class="p-2 rounded-xl hover:bg-slate-500/10 text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <button id="shareScopeMonth" class="flex-1 py-2 rounded-xl text-xs font-bold border transition">Selected Month</button>
+          <button id="shareScopeYear" class="flex-1 py-2 rounded-xl text-xs font-bold border transition">Full Year</button>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-div shadow-sm">
+          <canvas id="shareCardCanvas" width="900" height="540" class="w-full h-auto block"></canvas>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btnDownloadCard" class="py-2.5 rounded-xl bg-slate-900 dark:bg-white dark:text-slate-900 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="image-down" class="w-4 h-4"></i> Download PNG
+          </button>
+          <button id="btnCopySummary" class="py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i> Copy Text Summary
+          </button>
+        </div>
+        <div class="p-3 rounded-xl glass-inner text-[11px] text-sub leading-relaxed">
+          <strong class="text-main">Sharing QuadPulse with others?</strong> Host this single HTML file on Netlify Drop or GitHub Pages—each visitor gets their own private tracker while seeing your curated AI Arsenal & affiliate links.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD GROWTH RESOURCE ==================== -->
+  <div id="modalGrowthRes" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-sm p-3 sm:p-5">
+    <div class="glass-strong rounded-3xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-div flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-main">Add Life Improvement Resource</h3>
+          <p class="text-xs text-muted">Add a book, podcast, or creator with optional affiliate link</p>
+        </div>
+        <button id="btnCloseGrowthRes" class="p-2 rounded-xl hover:bg-slate-500/10 text-muted">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="grTitle" class="block font-bold text-sub mb-1">Title / Creator Name *</label>
+            <input id="grTitle" type="text" placeholder="e.g., Atomic Habits / Raj Shamani" class="w-full px-3 py-2 rounded-xl glass-input font-semibold" />
+          </div>
+          <div>
+            <label for="grAuthor" class="block font-bold text-sub mb-1">Author / Channel *</label>
+            <input id="grAuthor" type="text" placeholder="e.g., James Clear / Figuring Out" class="w-full px-3 py-2 rounded-xl glass-input font-semibold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="grCategory" class="block font-bold text-sub mb-1">Category</label>
+            <select id="grCategory" class="w-full px-3 py-2 rounded-xl glass-input font-semibold">
+              <option value="mental">Mental Strength</option>
+              <option value="fitness">Fitness</option>
+              <option value="financial">Financial</option>
+              <option value="psychological">Psychological</option>
+              <option value="career">Career & Focus</option>
+            </select>
+          </div>
+          <div>
+            <label for="grType" class="block font-bold text-sub mb-1">Format</label>
+            <select id="grType" class="w-full px-3 py-2 rounded-xl glass-input font-semibold">
+              <option value="Book">Book</option>
+              <option value="Podcast">Podcast</option>
+              <option value="YouTube">YouTube</option>
+            </select>
+          </div>
+          <div>
+            <label for="grRegion" class="block font-bold text-sub mb-1">Creator Origin</label>
+            <select id="grRegion" class="w-full px-3 py-2 rounded-xl glass-input font-semibold">
+              <option value="indian">Indian</option>
+              <option value="global">Global</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="grTakeaway" class="block font-bold text-sub mb-1">Key Takeaway / Why It Helps *</label>
+          <textarea id="grTakeaway" rows="2" placeholder="One-line actionable value..." class="w-full px-3 py-2 rounded-xl glass-input font-medium resize-none"></textarea>
+        </div>
+        <div>
+          <label for="grUrl" class="block font-bold text-sub mb-1">Link / Affiliate URL (Amazon, YouTube, Spotify)</label>
+          <input id="grUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl glass-input font-medium" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-div flex justify-end">
+        <button id="btnSaveGrowthRes" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold shadow-sm transition">
+          Save Resource
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastInner" class="px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl flex items-center gap-2"></div>
+  </div>
+
+  <script>
+    // ==================== CONSTANTS & DEFAULTS ====================
+    const STORAGE_KEY = 'quadpulse_tracker_v2';
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAY_LETTERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+    const PERSONAS = [
+      { id: 'all', label: 'All Roles' },
+      { id: 'students', label: 'Students' },
+      { id: 'developers', label: 'Developers' },
+      { id: 'creators', label: 'Creators' },
+      { id: 'founders', label: 'Founders & Marketers' },
+      { id: 'freelancers', label: 'Freelancers' }
+    ];
+
+    const DEFAULT_AI_CATALOG = [
+      {
+        id: 'tool-notebooklm',
+        name: 'NotebookLM',
+        category: 'Study & Research',
+        pricing: 'Free',
+        personas: ['students', 'founders', 'creators'],
+        useCase: 'Turn PDFs, lecture notes, and YouTube links into grounded summaries, flashcards, and audio overviews.',
+        pros: [
+          'Cites exact passages from your uploaded sources',
+          'Audio Overviews let you revise while walking',
+          'Zero hallucination drift outside your documents'
+        ],
+        url: 'https://notebooklm.google.com',
+        coupon: '',
+        sponsored: false,
+        dateAdded: '2027-01-01'
+      },
+      {
+        id: 'tool-cursor',
+        name: 'Cursor AI',
+        category: 'AI Code Editor',
+        pricing: 'Freemium',
+        personas: ['developers', 'students', 'freelancers'],
+        useCase: 'Write, refactor, and debug full-stack codebases with multi-file AI editing and inline terminal agents.',
+        pros: [
+          'Understands entire project repositories',
+          'Tab-autocomplete predicts multi-line edits accurately',
+          'Cuts prototype-to-ship time by 3x–5x'
+        ],
+        url: 'https://www.cursor.com',
+        coupon: 'QUADPULSE',
+        sponsored: true,
+        dateAdded: '2027-01-01'
+      },
+      {
+        id: 'tool-n8n',
+        name: 'n8n Automation',
+        category: 'AI Agents & Workflows',
+        pricing: 'Freemium',
+        personas: ['developers', 'founders', 'freelancers'],
+        useCase: 'Build visual AI agent pipelines connecting WhatsApp, Gmail, Sheets, and LLMs for client services or micro-SaaS.',
+        pros: [
+          'Self-hostable with 400+ app integrations',
+          'Native AI Agent & webhook nodes',
+          'High-margin service skill for freelancers & agencies'
+        ],
+        url: 'https://n8n.io',
+        coupon: 'AUTOMATE27',
+        sponsored: true,
+        dateAdded: '2027-01-01'
+      },
+      {
+        id: 'tool-perplexity',
+        name: 'Perplexity',
+        category: 'AI Search Engine',
+        pricing: 'Freemium',
+        personas: ['students', 'founders', 'creators', 'freelancers'],
+        useCase: 'Real-time web research with live citations, market comparisons, and deep-research briefings in seconds.',
+        pros: [
+          'Direct cited answers instead of 10 blue links',
+          'Great for competitive audits and academic literature checks',
+          'Clean mobile app for quick fact-checking'
+        ],
+        url: 'https://www.perplexity.ai',
+        coupon: '',
+        sponsored: false,
+        dateAdded: '2027-01-01'
+      },
+      {
+        id: 'tool-elevenlabs',
+        name: 'ElevenLabs',
+        category: 'Voice & Audio AI',
+        pricing: 'Freemium',
+        personas: ['creators', 'founders'],
+        useCase: 'Generate ultra-realistic voiceovers, multilingual dubbing, and sound effects for reels, YouTube, and ads.',
+        pros: [
+          'Natural pacing and emotion across 29+ languages',
+          'Instant voice cloning for consistent creator branding',
+          'Strong partner affiliate program for curators'
+        ],
+        url: 'https://elevenlabs.io',
+        coupon: 'VOICE20',
+        sponsored: false,
+        dateAdded: '2027-01-01'
+      },
+      {
+        id: 'tool-gamma',
+        name: 'Gamma App',
+        category: 'Pitch Decks & Docs',
+        pricing: 'Freemium',
+        personas: ['founders', 'students', 'freelancers'],
+        useCase: 'Turn rough notes or outlines into polished client pitch decks, proposals, and web-ready presentations.',
+        pros: [
+          'Generates responsive layouts in under 60 seconds',
+          'Exports cleanly to PDF or PowerPoint',
+          'Ideal for agency proposals and college seminars'
+        ],
+        url: 'https://gamma.app',
+        coupon: '',
+        sponsored: false,
+        dateAdded: '2027-01-01'
+      }
+    ];
+
+    const GROWTH_CATEGORIES = [
+      { id: 'all', label: 'All Topics', pillar: null },
+      { id: 'mental', label: 'Mental Strength', pillar: 'mind' },
+      { id: 'fitness', label: 'Fitness', pillar: 'body' },
+      { id: 'financial', label: 'Financial', pillar: 'career' },
+      { id: 'psychological', label: 'Psychological', pillar: 'mind' },
+      { id: 'career', label: 'Career & Focus', pillar: 'career' }
+    ];
+
+    const DEFAULT_GROWTH_CATALOG = [
+      {
+        id: 'gr-huberman',
+        title: 'Huberman Lab — Science of Focus & Sleep',
+        author: 'Dr. Andrew Huberman',
+        category: 'fitness',
+        type: 'Podcast',
+        region: 'global',
+        takeaway: 'Evidence-based protocols for morning sunlight, dopamine control, deep sleep, and physical recovery.',
+        url: 'https://www.youtube.com/@hubermanlab',
+        affiliateTag: 'Free Podcast'
+      },
+      {
+        id: 'gr-rajshamani',
+        title: 'Figuring Out — Business, Wealth & Mindset',
+        author: 'Raj Shamani',
+        category: 'financial',
+        type: 'Podcast',
+        region: 'indian',
+        takeaway: 'Actionable Indian founder stories, personal finance frameworks, and career-building conversations.',
+        url: 'https://www.youtube.com/@rajshamani',
+        affiliateTag: 'Indian Top Pick'
+      },
+      {
+        id: 'gr-himeesh',
+        title: 'Mental Clarity, Confidence & Habits',
+        author: 'Him-eesh Madaan',
+        category: 'mental',
+        type: 'YouTube',
+        region: 'indian',
+        takeaway: 'Practical Hindi/Hinglish breakdowns on overcoming procrastination, public speaking, and mental resilience.',
+        url: 'https://www.youtube.com/@himeeshmadaan',
+        affiliateTag: 'Indian Top Pick'
+      },
+      {
+        id: 'gr-atomic',
+        title: 'Atomic Habits',
+        author: 'James Clear',
+        category: 'psychological',
+        type: 'Book',
+        region: 'global',
+        takeaway: 'The definitive blueprint for 1% daily compounding, habit stacking, and designing an effortless environment.',
+        url: 'https://www.amazon.in/s?k=Atomic+Habits+James+Clear',
+        affiliateTag: 'Book Affiliate'
+      },
+      {
+        id: 'gr-psychmoney',
+        title: 'The Psychology of Money',
+        author: 'Morgan Housel',
+        category: 'financial',
+        type: 'Book',
+        region: 'global',
+        takeaway: 'Timeless lessons on wealth behavior, compounding patience, and avoiding status-driven financial traps.',
+        url: 'https://www.amazon.in/s?k=The+Psychology+of+Money+Morgan+Housel',
+        affiliateTag: 'Book Affiliate'
+      },
+      {
+        id: 'gr-deepwork',
+        title: 'Deep Work: Rules for Focused Success',
+        author: 'Cal Newport',
+        category: 'career',
+        type: 'Book',
+        region: 'global',
+        takeaway: 'Master distraction-free Depth blocks so you outperform peers in coding, studying, and client delivery.',
+        url: 'https://www.amazon.in/s?k=Deep+Work+Cal+Newport',
+        affiliateTag: 'Book Affiliate'
+      },
+      {
+        id: 'gr-warikoo',
+        title: 'Personal Finance & Career Clarity for 20s',
+        author: 'Ankur Warikoo',
+        category: 'financial',
+        type: 'YouTube',
+        region: 'indian',
+        takeaway: 'Clear Indian tax, SIP investing, freelancing pricing, and time-management frameworks for students & young builders.',
+        url: 'https://www.youtube.com/@warikoo',
+        affiliateTag: 'Indian Top Pick'
+      },
+      {
+        id: 'gr-chrisw',
+        title: 'Modern Wisdom — Human Psychology & Drive',
+        author: 'Chris Williamson',
+        category: 'psychological',
+        type: 'Podcast',
+        region: 'global',
+        takeaway: 'Deep conversations with psychologists, athletes, and thinkers on discipline, anxiety, and modern ambition.',
+        url: 'https://www.youtube.com/@ChrisWillx',
+        affiliateTag: 'Global Podcast'
+      },
+      {
+        id: 'gr-jeetselal',
+        title: 'Science-Backed Training & Nutrition',
+        author: 'Jeet Selal (Himalayan Stallion)',
+        category: 'fitness',
+        type: 'YouTube',
+        region: 'indian',
+        takeaway: 'No-nonsense Indian diet, calisthenics/gym form guides, and sustainable muscle & strength programming.',
+        url: 'https://www.youtube.com/@JeetSelalAesthetics',
+        affiliateTag: 'Indian Fitness'
+      },
+      {
+        id: 'gr-naval',
+        title: 'The Almanack of Naval Ravikant',
+        author: 'Eric Jorgenson / Naval',
+        category: 'mental',
+        type: 'Book',
+        region: 'global',
+        takeaway: 'Leverage code, media, and specific knowledge to build wealth and long-term peace of mind.',
+        url: 'https://www.navalmanack.com',
+        affiliateTag: 'Free / Book'
+      }
+    ];
+
+    const DEFAULT_CONFIG = {
+      appName: 'QuadPulse',
+      year: 2027,
+      theme: 'light',
+      persona: 'all',
+      sponsorContact: 'partners@quadpulse.app',
+      weights: { mind: 20, body: 20, career: 50, ai: 10 },
+      habits: [
+        {
+          id: 'walk', area: 'mind', name: '20-min Walk', targetPerWeek: 7,
+          tip: 'Sometimes the most productive thing you can do is close your laptop/books and just go for a 20 minute walk.'
+        },
+        {
+          id: 'attention', area: 'mind', name: 'Attention (Focus)', targetPerWeek: 7,
+          tip: 'Attention = FOCUS. Train it every day with no distractions, for example with Matiks.'
+        },
+        {
+          id: 'reading', area: 'mind', name: 'Reading', targetPerWeek: 7,
+          tip: "10 pages a day doesn't sound like much, until you realise that's over 3,000 pages in a year."
+        },
+        {
+          id: 'fitness', area: 'body', name: 'Fitness / Workout', targetPerWeek: 3,
+          tip: "You don't need a perfect gym routine. You just need to move consistently, even if it's 20 minutes."
+        },
+        {
+          id: 'sleep', area: 'body', name: 'Good Sleep', targetPerWeek: 5,
+          tip: 'Imagine fixing your energy, your mood and your focus with one thing — going to bed on time.'
+        },
+        {
+          id: 'food', area: 'body', name: 'Clean Food', targetPerWeek: 5,
+          tip: "You don't need a crazy diet. Just stop eating things you know are bad for you."
+        },
+        {
+          id: 'depth', area: 'career', name: 'Depth (Core Work)', targetPerWeek: 5,
+          tip: 'Depth: your core work (studies, clients, job). Spend 80% of your working hours here.'
+        },
+        {
+          id: 'breadth', area: 'career', name: 'Breadth (Skill / Hustle)', targetPerWeek: 2,
+          tip: 'Breadth: stack new skills or a side hustle that can earn money or open new doors. Try 3–4 new skills a year.'
+        }
+      ],
+      aiHabitName: 'New AI Tool Added to Arsenal'
+    };
+
+    const AREA_META = {
+      mind:   { label: 'Mind',   color: '#f43f5e', soft: 'bg-rose-500/15',    text: 'text-rose-600 dark:text-rose-300',       bar: 'bg-rose-500',    capped: true  },
+      body:   { label: 'Body',   color: '#f59e0b', soft: 'bg-amber-500/15',   text: 'text-amber-600 dark:text-amber-300',     bar: 'bg-amber-500',   capped: false },
+      career: { label: 'Career', color: '#10b981', soft: 'bg-emerald-500/15', text: 'text-emerald-600 dark:text-emerald-300', bar: 'bg-emerald-500', capped: false },
+      ai:     { label: 'AI',     color: '#8b5cf6', soft: 'bg-violet-500/15',  text: 'text-violet-600 dark:text-violet-300',   bar: 'bg-violet-500',  capped: true  }
+    };
+
+    // ==================== STATE ====================
+    let state = loadState();
+    let activeTab = 'today';
+    let selectedMonth = 0;
+    let selectedDateStr = `${state.config.year}-01-01`;
+    let shareScope = 'month';
+    let arsenalOnlyAdopted = false;
+    let arsenalSearchQuery = '';
+    let growthCategory = 'all';
+    let growthRegion = 'all';
+    let growthType = 'all';
+    let growthSavedOnly = false;
+    let growthSeedOffset = 0;
+    let dailyPulseChartInstance = null;
+    let yearTrendChartInstance = null;
+
+    (function initDateAndTheme() {
+      const now = new Date();
+      if (now.getFullYear() === state.config.year) {
+        selectedMonth = now.getMonth();
+        selectedDateStr = formatDateISO(state.config.year, now.getMonth(), now.getDate());
+      } else {
+        selectedMonth = 0;
+        selectedDateStr = `${state.config.year}-01-01`;
+      }
+      applyTheme(state.config.theme || 'light');
+    })();
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('quadpulse_tracker_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.config && parsed.ticks) {
+            return {
+              config: { ...deepClone(DEFAULT_CONFIG), ...parsed.config },
+              ticks: parsed.ticks || {},
+              aiMonths: parsed.aiMonths || {},
+              aiNotes: parsed.aiNotes || {},
+              journals: parsed.journals || {},
+              aiCatalog: Array.isArray(parsed.aiCatalog) && parsed.aiCatalog.length ? parsed.aiCatalog : deepClone(DEFAULT_AI_CATALOG),
+              adoptedTools: Array.isArray(parsed.adoptedTools) ? parsed.adoptedTools : [],
+              growthCatalog: Array.isArray(parsed.growthCatalog) && parsed.growthCatalog.length ? parsed.growthCatalog : deepClone(DEFAULT_GROWTH_CATALOG),
+              savedGrowth: Array.isArray(parsed.savedGrowth) ? parsed.savedGrowth : []
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        config: deepClone(DEFAULT_CONFIG),
+        ticks: {},
+        aiMonths: {},
+        aiNotes: {},
+        journals: {}, // key: "YYYY-MM-DD" -> { text, mood }
+        aiCatalog: deepClone(DEFAULT_AI_CATALOG),
+        adoptedTools: [],
+        growthCatalog: deepClone(DEFAULT_GROWTH_CATALOG),
+        savedGrowth: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      state.config.theme = theme;
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      const icon = document.getElementById('themeIcon');
+      if (icon) {
+        icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+      }
+    }
+
+    // ==================== DATE, SCORING & STREAK HELPERS ====================
+    function daysInMonth(year, monthIndex) {
+      return new Date(year, monthIndex + 1, 0).getDate();
+    }
+
+    function formatDateISO(year, monthIndex, day) {
+      return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function monthKey(year, monthIndex) {
+      return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+    }
+
+    function getWeeksForMonth(year, monthIndex) {
+      const totalDays = daysInMonth(year, monthIndex);
+      const weeks = [
+        { num: 1, start: 1, end: 7, color: 'bg-rose-500/90' },
+        { num: 2, start: 8, end: 14, color: 'bg-amber-500/90' },
+        { num: 3, start: 15, end: 21, color: 'bg-emerald-500/90' },
+        { num: 4, start: 22, end: 28, color: 'bg-orange-500/90' }
+      ];
+      if (totalDays > 28) {
+        weeks.push({ num: 5, start: 29, end: totalDays, color: 'bg-pink-500/90' });
+      }
+      return weeks;
+    }
+
+    function getDailyPulse(dateStr) {
+      const dayTicks = state.ticks[dateStr] || {};
+      return state.config.habits.reduce((acc, h) => acc + (dayTicks[h.id] ? 1 : 0), 0);
+    }
+
+    function computeStreaksAndBadges(year) {
+      let bestStreak = 0;
+      let running = 0;
+      let totalGreen = 0;
+      let hasPerfectDay = false;
+      let lastStreak = 0;
+
+      for (let m = 0; m < 12; m++) {
+        const days = daysInMonth(year, m);
+        for (let d = 1; d <= days; d++) {
+          const iso = formatDateISO(year, m, d);
+          const p = getDailyPulse(iso);
+          if (p === state.config.habits.length && p > 0) hasPerfectDay = true;
+          if (p >= 5) {
+            totalGreen++;
+            running++;
+            if (running > bestStreak) bestStreak = running;
+            lastStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+      }
+
+      // Compute current streak ending at selectedDateStr (or day before)
+      let currentStreak = 0;
+      const [sy, sm, sd] = selectedDateStr.split('-').map(Number);
+      let cursor = new Date(sy, sm - 1, sd);
+      while (cursor.getFullYear() === year) {
+        const iso = formatDateISO(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+        if (getDailyPulse(iso) >= 5) {
+          currentStreak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      if (currentStreak === 0 && lastStreak > 0) {
+        // Fallback to latest active streak if viewing a future empty day
+        currentStreak = lastStreak;
+      }
+
+      const journalCount = Object.values(state.journals).filter(j => j && j.text && j.text.trim().length > 0).length;
+      const hasAi = state.adoptedTools.length > 0 || Object.keys(state.aiMonths).some(k => k.startsWith(`${year}-`) && state.aiMonths[k]);
+
+      // Check Superhuman in any month or week
+      let hasSuperhuman = false;
+      for (let m = 0; m < 12; m++) {
+        const mm = computeMonthMetrics(year, m);
+        if (Math.round(mm.total) >= 150) { hasSuperhuman = true; break; }
+        for (const wk of getWeeksForMonth(year, m)) {
+          if (Math.round(computeWeekMetrics(year, m, wk).total) >= 150) { hasSuperhuman = true; break; }
+        }
+        if (hasSuperhuman) break;
+      }
+
+      const badges = [
+        { id: 'spark',   title: 'First Spark',    desc: '1+ Green Day',         icon: 'zap',          color: 'text-emerald-500 bg-emerald-500/15', unlocked: totalGreen >= 1 },
+        { id: 'flame3',  title: '3-Day Flame',    desc: '3-day Green streak',   icon: 'flame',        color: 'text-amber-500 bg-amber-500/15',     unlocked: bestStreak >= 3 },
+        { id: 'week7',   title: 'Week Warrior',   desc: '7-day Green streak',   icon: 'shield',       color: 'text-sky-500 bg-sky-500/15',         unlocked: bestStreak >= 7 },
+        { id: 'unstop',  title: 'Unstoppable 14', desc: '14-day Green streak',  icon: 'crown',        color: 'text-rose-500 bg-rose-500/15',       unlocked: bestStreak >= 14 },
+        { id: 'perfect', title: 'Perfect 8/8',    desc: 'All 8 habits in 1 day',icon: 'star',         color: 'text-yellow-500 bg-yellow-500/15',   unlocked: hasPerfectDay },
+        { id: 'journal', title: 'Journal Keeper', desc: '3+ daily notes',       icon: 'book-heart',   color: 'text-indigo-500 bg-indigo-500/15',   unlocked: journalCount >= 3 },
+        { id: 'ai',      title: 'AI Explorer',    desc: 'Adopt 1+ AI tool',     icon: 'sparkles',     color: 'text-violet-500 bg-violet-500/15',   unlocked: hasAi },
+        { id: 'super',   title: 'Superhuman',     desc: 'Hit 150%+ score',      icon: 'rocket',       color: 'text-fuchsia-500 bg-fuchsia-500/15', unlocked: hasSuperhuman }
+      ];
+
+      return { currentStreak, bestStreak, totalGreen, journalCount, badges };
+    }
+
+    function computeAreaPeriodScore(area, year, monthIndex, startDay, endDay) {
+      const daysCount = endDay - startDay + 1;
+      if (area === 'ai') {
+        return state.aiMonths[monthKey(year, monthIndex)] ? 100 : 0;
+      }
+      const habits = state.config.habits.filter(h => h.area === area);
+      if (habits.length === 0) return 0;
+
+      let sumPct = 0;
+      for (const h of habits) {
+        let count = 0;
+        for (let d = startDay; d <= endDay; d++) {
+          const iso = formatDateISO(year, monthIndex, d);
+          if (state.ticks[iso] && state.ticks[iso][h.id]) count++;
+        }
+        const scaledTarget = (h.targetPerWeek * daysCount) / 7;
+        let pct = scaledTarget > 0 ? (count / scaledTarget) * 100 : 0;
+        if (AREA_META[area].capped) pct = Math.min(100, pct);
+        sumPct += pct;
+      }
+      const avg = sumPct / habits.length;
+      return AREA_META[area].capped ? Math.min(100, avg) : avg;
+    }
+
+    function computeHabitMonthScore(habit, year, monthIndex) {
+      const totalDays = daysInMonth(year, monthIndex);
+      let count = 0;
+      for (let d = 1; d <= totalDays; d++) {
+        const iso = formatDateISO(year, monthIndex, d);
+        if (state.ticks[iso] && state.ticks[iso][habit.id]) count++;
+      }
+      const scaledTarget = (habit.targetPerWeek * totalDays) / 7;
+      let pct = scaledTarget > 0 ? (count / scaledTarget) * 100 : 0;
+      if (AREA_META[habit.area].capped) pct = Math.min(100, pct);
+      return pct;
+    }
+
+    function computeWeekMetrics(year, monthIndex, week) {
+      const mind = computeAreaPeriodScore('mind', year, monthIndex, week.start, week.end);
+      const body = computeAreaPeriodScore('body', year, monthIndex, week.start, week.end);
+      const career = computeAreaPeriodScore('career', year, monthIndex, week.start, week.end);
+      const w = state.config.weights;
+      const denom = (w.mind + w.body + w.career) || 1;
+      const total = (mind * w.mind + body * w.body + career * w.career) / denom;
+
+      let tickCount = 0;
+      for (let d = week.start; d <= week.end; d++) {
+        tickCount += getDailyPulse(formatDateISO(year, monthIndex, d));
+      }
+
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const weekStart = new Date(year, monthIndex, week.start);
+      const weekEnd = new Date(year, monthIndex, week.end);
+
+      let elapsedRatio = 1;
+      let statusOverride = null;
+      if (tickCount === 0) {
+        if (todayMidnight < weekStart) statusOverride = 'NOT STARTED';
+        else if (todayMidnight > weekEnd) statusOverride = 'YOU MISSED THE WEEK';
+        else elapsedRatio = Math.max(1, Math.floor((todayMidnight - weekStart) / 86400000) + 1) / (week.end - week.start + 1);
+      } else if (todayMidnight >= weekStart && todayMidnight <= weekEnd) {
+        elapsedRatio = Math.max(1, Math.floor((todayMidnight - weekStart) / 86400000) + 1) / (week.end - week.start + 1);
+      }
+
+      const grade = statusOverride ? getGradeStyle(statusOverride) : getGradeFromScore(total, elapsedRatio, false);
+      return { mind, body, career, total, tickCount, grade };
+    }
+
+    function computeMonthMetrics(year, monthIndex) {
+      const totalDays = daysInMonth(year, monthIndex);
+      const mind = computeAreaPeriodScore('mind', year, monthIndex, 1, totalDays);
+      const body = computeAreaPeriodScore('body', year, monthIndex, 1, totalDays);
+      const career = computeAreaPeriodScore('career', year, monthIndex, 1, totalDays);
+      const ai = computeAreaPeriodScore('ai', year, monthIndex, 1, totalDays);
+
+      const w = state.config.weights;
+      const denom = (w.mind + w.body + w.career + w.ai) || 100;
+      const total = (mind * w.mind + body * w.body + career * w.career + ai * w.ai) / denom;
+
+      let greenDays = 0;
+      let totalTicks = 0;
+      for (let d = 1; d <= totalDays; d++) {
+        const p = getDailyPulse(formatDateISO(year, monthIndex, d));
+        totalTicks += p;
+        if (p >= 5) greenDays++;
+      }
+
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const monthStart = new Date(year, monthIndex, 1);
+      const monthEnd = new Date(year, monthIndex, totalDays);
+      let elapsedRatio = 1;
+      if (todayMidnight < monthStart) elapsedRatio = 0;
+      else if (todayMidnight <= monthEnd) elapsedRatio = now.getDate() / totalDays;
+
+      const hasAnyData = totalTicks > 0 || ai > 0;
+      const grade = (!hasAnyData && elapsedRatio === 0)
+        ? getGradeStyle('NOT STARTED')
+        : getGradeFromScore(total, elapsedRatio || 1, false);
+
+      return {
+        mind, body, career, ai, total, greenDays, totalTicks, elapsedRatio, grade,
+        areaGrades: {
+          mind: getGradeFromScore(mind, elapsedRatio || 1, true),
+          body: getGradeFromScore(body, elapsedRatio || 1, true),
+          career: getGradeFromScore(career, elapsedRatio || 1, true),
+          ai: getGradeFromScore(ai, elapsedRatio || 1, true)
+        }
+      };
+    }
+
+    function computeYearMetrics(year) {
+      const months = [];
+      let sumMind = 0, sumBody = 0, sumCareer = 0, sumAi = 0, sumTotal = 0, totalGreen = 0;
+      for (let m = 0; m < 12; m++) {
+        const mm = computeMonthMetrics(year, m);
+        months.push(mm);
+        sumMind += mm.mind; sumBody += mm.body; sumCareer += mm.career; sumAi += mm.ai;
+        sumTotal += mm.total; totalGreen += mm.greenDays;
+      }
+      const mind = sumMind / 12, body = sumBody / 12, career = sumCareer / 12, ai = sumAi / 12, total = sumTotal / 12;
+      const habitYearScores = {};
+      for (const h of state.config.habits) {
+        let s = 0;
+        for (let m = 0; m < 12; m++) s += computeHabitMonthScore(h, year, m);
+        habitYearScores[h.id] = s / 12;
+      }
+      return {
+        months, mind, body, career, ai, total, totalGreen, habitYearScores,
+        grade: getGradeFromScore(total, 1, false),
+        areaGrades: {
+          mind: getGradeFromScore(mind, 1, true),
+          body: getGradeFromScore(body, 1, true),
+          career: getGradeFromScore(career, 1, true),
+          ai: getGradeFromScore(ai, 1, true)
+        }
+      };
+    }
+
+    function getGradeFromScore(score, elapsedRatio, isSingleArea) {
+      const rounded = Math.round(score);
+      if (rounded >= 150) return getGradeStyle('SUPERHUMAN');
+      if (rounded >= 101) return getGradeStyle('OVERACHIEVER');
+      if (rounded === 100) return getGradeStyle('TARGET ACHIEVED');
+      if (rounded >= 75) return getGradeStyle('STRONG');
+      const expectedByNow = Math.max(0.05, elapsedRatio) * 100;
+      if (score > 0 && score >= expectedByNow * 0.5) return getGradeStyle('ON TRACK');
+      return getGradeStyle(isSingleArea ? 'YOU NEED TO WORK ON THIS' : 'YOU NEED TO WORK HARD');
+    }
+
+    function getGradeStyle(label) {
+      const map = {
+        'SUPERHUMAN':              { label, bg: 'bg-gradient-to-r from-amber-400 to-yellow-300', text: 'text-amber-950', hex: '#f59e0b' },
+        'OVERACHIEVER':            { label, bg: 'bg-sky-500/20',     text: 'text-sky-600 dark:text-sky-300',     hex: '#0284c7' },
+        'TARGET ACHIEVED':         { label, bg: 'bg-emerald-500/20', text: 'text-emerald-600 dark:text-emerald-300', hex: '#059669' },
+        'STRONG':                  { label, bg: 'bg-indigo-500/20',  text: 'text-indigo-600 dark:text-indigo-300', hex: '#4f46e5' },
+        'ON TRACK':                { label, bg: 'bg-amber-500/20',   text: 'text-amber-600 dark:text-amber-300', hex: '#d97706' },
+        'YOU NEED TO WORK HARD':   { label, bg: 'bg-rose-500/20',    text: 'text-rose-600 dark:text-rose-300',   hex: '#e11d48' },
+        'YOU NEED TO WORK ON THIS':{ label, bg: 'bg-rose-500/20',    text: 'text-rose-600 dark:text-rose-300',   hex: '#e11d48' },
+        'NOT STARTED':             { label, bg: 'bg-slate-500/15',   text: 'text-muted',                         hex: '#64748b' },
+        'YOU MISSED THE WEEK':     { label, bg: 'bg-rose-500/20',    text: 'text-rose-600 dark:text-rose-300',   hex: '#be123c' }
+      };
+      return map[label] || map['NOT STARTED'];
+    }
+
+    function fmtPct(val) {
+      return Number.isFinite(val) ? `${Math.round(val)}%` : '0%';
+    }
+
+    // ==================== MUTATIONS ====================
+    function toggleHabitTick(dateStr, habitId) {
+      if (!state.ticks[dateStr]) state.ticks[dateStr] = {};
+      const wasChecked = !!state.ticks[dateStr][habitId];
+      const prevPulse = getDailyPulse(dateStr);
+
+      if (wasChecked) delete state.ticks[dateStr][habitId];
+      else state.ticks[dateStr][habitId] = true;
+
+      const newPulse = getDailyPulse(dateStr);
+      saveState();
+      renderAll();
+
+      if (!wasChecked && prevPulse === 4 && newPulse === 5 && typeof confetti === 'function') {
+        confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        showToast('Green Day unlocked! 5+ habits completed.');
+      }
+    }
+
+    function toggleAiMonth(year, monthIndex) {
+      const key = monthKey(year, monthIndex);
+      if (state.aiMonths[key]) delete state.aiMonths[key];
+      else {
+        state.aiMonths[key] = true;
+        if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 50, origin: { y: 0.75 } });
+        showToast(`${MONTH_NAMES[monthIndex]} AI Pillar ticked (+${state.config.weights.ai}%)!`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleAdoptTool(toolId) {
+      const idx = state.adoptedTools.indexOf(toolId);
+      const tool = state.aiCatalog.find(t => t.id === toolId);
+      if (idx >= 0) {
+        state.adoptedTools.splice(idx, 1);
+        showToast(`Removed ${tool ? tool.name : 'tool'} from your arsenal.`);
+      } else {
+        state.adoptedTools.push(toolId);
+        // Automatically tick current month's AI pillar!
+        const mKey = monthKey(state.config.year, selectedMonth);
+        state.aiMonths[mKey] = true;
+        if (tool) state.aiNotes[mKey] = tool.name;
+        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
+        showToast(`Added ${tool ? tool.name : 'tool'} to Arsenal & ticked ${MONTH_NAMES[selectedMonth]} AI Pillar!`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      document.getElementById('brandTitle').textContent = state.config.appName || 'QuadPulse';
+      document.getElementById('yearBadge').textContent = state.config.year;
+      document.getElementById('userSubtitle').textContent = `Mind ${state.config.weights.mind}% · Body ${state.config.weights.body}% · Career ${state.config.weights.career}% · AI ${state.config.weights.ai}%`;
+
+      updateTabButtons();
+      if (activeTab === 'today') renderTodayView();
+      if (activeTab === 'month') renderMonthView();
+      if (activeTab === 'year') renderYearView();
+      if (activeTab === 'arsenal') renderArsenalView();
+      if (activeTab === 'growth') renderGrowthView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === activeTab;
+        btn.classList.toggle('tab-active', isActive);
+        if (!isActive) btn.classList.add('text-sub');
+        else btn.classList.remove('text-sub');
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `view-${activeTab}`);
+      });
+    }
+
+    // ---- TODAY VIEW ----
+    function renderTodayView() {
+      const [y, m, d] = selectedDateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const monthIdx = m - 1;
+      selectedMonth = monthIdx;
+
+      document.getElementById('todayHeading').textContent = dateObj.toLocaleDateString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+      });
+
+      const picker = document.getElementById('todayDatePicker');
+      picker.min = `${state.config.year}-01-01`;
+      picker.max = `${state.config.year}-12-31`;
+      picker.value = selectedDateStr;
+
+      // Daily Pulse
+      const pulse = getDailyPulse(selectedDateStr);
+      document.getElementById('todayPulseBar').style.width = `${Math.min(100, (pulse / 8) * 100)}%`;
+      const badge = document.getElementById('todayGreenBadge');
+      badge.textContent = `${pulse} / 8`;
+      if (pulse >= 5) {
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-300';
+        document.getElementById('todayPulseHint').textContent = 'Green Day achieved! Keep the momentum going.';
+      } else {
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-500/15 text-sub';
+        document.getElementById('todayPulseHint').textContent = `${5 - pulse} more habit${5 - pulse === 1 ? '' : 's'} to turn today green`;
+      }
+
+      // Month Snapshot + Streaks
+      const mm = computeMonthMetrics(state.config.year, monthIdx);
+      const sb = computeStreaksAndBadges(state.config.year);
+      document.getElementById('todayMonthLabel').textContent = `${MONTH_NAMES[monthIdx]} Score`;
+      document.getElementById('todayMonthScore').textContent = fmtPct(mm.total);
+      const mg = document.getElementById('todayMonthGrade');
+      mg.textContent = mm.grade.label;
+      mg.className = `text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wide ${mm.grade.bg} ${mm.grade.text}`;
+      document.getElementById('todayStreakVal').textContent = sb.currentStreak;
+      document.getElementById('todayBestStreakVal').textContent = sb.bestStreak;
+
+      document.getElementById('todayMiniAreaBars').innerHTML = ['mind', 'body', 'career', 'ai'].map(a => {
+        const meta = AREA_META[a];
+        return `
+          <div class="glass-inner rounded-xl p-2 text-center">
+            <p class="text-[10px] font-bold uppercase ${meta.text}">${meta.label}</p>
+            <p class="text-sm font-black text-main mt-0.5">${Math.round(mm[a])}%</p>
+          </div>
+        `;
+      }).join('');
+
+      // Habit Cards
+      const container = document.getElementById('todayHabitsContainer');
+      const dayTicks = state.ticks[selectedDateStr] || {};
+      container.innerHTML = ['mind', 'body', 'career'].map(area => {
+        const meta = AREA_META[area];
+        const habits = state.config.habits.filter(h => h.area === area);
+        const rows = habits.map(h => {
+          const checked = !!dayTicks[h.id];
+          return `
+            <button data-habit="${h.id}" class="today-habit-btn w-full text-left p-3.5 rounded-2xl border transition-all flex items-start gap-3 ${
+              checked
+                ? 'glass-inner border-emerald-400/70 ring-1 ring-emerald-400/40'
+                : 'glass-inner hover:scale-[1.01]'
+            }">
+              <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+                checked ? 'bg-emerald-500 text-white shadow-sm' : 'border-2 border-slate-400/50'
+              }">
+                ${checked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-sm text-main">${escapeHtml(h.name)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-muted shrink-0">${h.targetPerWeek}d / wk</span>
+                </div>
+                <p class="text-[11px] text-muted mt-0.5 leading-snug">${escapeHtml(h.tip)}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="glass rounded-3xl p-4 sm:p-5 space-y-3 ${area === 'career' ? 'md:col-span-2' : ''}">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${meta.bar}"></span>
+                <h3 class="font-extrabold text-sm uppercase tracking-wider text-main">${meta.label}</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${meta.soft} ${meta.text}">${state.config.weights[area]}% weight</span>
+              </div>
+              <span class="text-xs font-extrabold ${meta.text}">${Math.round(mm[area])}%</span>
+            </div>
+            <div class="${area === 'career' ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'space-y-2.5'}">${rows}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.today-habit-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleHabitTick(selectedDateStr, btn.dataset.habit));
+      });
+
+      // Daily Journal Note
+      const entry = state.journals[selectedDateStr] || { text: '', mood: '' };
+      document.getElementById('journalDateLabel').textContent = `Reflection for ${MONTH_SHORT[monthIdx]} ${d}, ${y}`;
+      document.getElementById('dailyJournalInput').value = entry.text || '';
+      document.getElementById('journalCountBadge').textContent = sb.journalCount;
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        const active = btn.dataset.mood === entry.mood;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-violet-500', active);
+        btn.classList.toggle('text-main', active);
+      });
+      renderJournalHistory();
+
+      // Streak & Mastery Badges
+      const unlockedCount = sb.badges.filter(b => b.unlocked).length;
+      document.getElementById('badgeProgressText').textContent = `${unlockedCount} / ${sb.badges.length} unlocked`;
+      document.getElementById('badgesGrid').innerHTML = sb.badges.map(b => `
+        <div class="p-2.5 rounded-2xl glass-inner flex items-center gap-2.5 transition ${b.unlocked ? '' : 'opacity-45 grayscale'}">
+          <div class="w-8 h-8 rounded-xl ${b.color} flex items-center justify-center shrink-0">
+            <i data-lucide="${b.icon}" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-main truncate">${b.title}</p>
+            <p class="text-[10px] text-muted truncate">${b.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // AI Monthly Card
+      const mKey = monthKey(state.config.year, monthIdx);
+      const aiDone = !!state.aiMonths[mKey];
+      const aiBtn = document.getElementById('btnAiMonthlyToggle');
+      aiBtn.className = `mt-0.5 w-11 h-11 rounded-2xl flex items-center justify-center border-2 transition-all shrink-0 ${
+        aiDone
+          ? 'bg-violet-600 border-violet-600 text-white shadow-md'
+          : 'glass-inner border-violet-400/40 text-violet-500 hover:border-violet-500'
+      }`;
+      document.getElementById('aiWeightBadge').textContent = `${state.config.weights.ai}%`;
+      document.getElementById('aiMonthTag').textContent = `${MONTH_NAMES[monthIdx]} Monthly Goal (1 tick/month)`;
+      document.getElementById('aiHabitTitle').textContent = state.config.aiHabitName;
+      document.getElementById('aiToolNote').value = state.aiNotes[mKey] || '';
+    }
+
+    function renderJournalHistory() {
+      const panel = document.getElementById('journalHistoryPanel');
+      const entries = Object.entries(state.journals)
+        .filter(([, v]) => v && v.text && v.text.trim())
+        .sort((a, b) => b[0].localeCompare(a[0]));
+      if (!entries.length) {
+        panel.innerHTML = '<p class="text-xs text-muted italic">No journal notes saved yet.</p>';
+        return;
+      }
+      const moodEmoji = { focused: '🔥', energized: '⚡', steady: '😌', low: '😴' };
+      panel.innerHTML = entries.map(([dateStr, val]) => `
+        <button data-jdate="${dateStr}" class="journal-history-item w-full text-left p-2.5 rounded-xl glass-inner hover:scale-[1.01] transition">
+          <div class="flex items-center justify-between text-[10px] font-bold text-muted">
+            <span>${dateStr}</span>
+            <span>${moodEmoji[val.mood] || ''}</span>
+          </div>
+          <p class="text-xs text-main mt-0.5 line-clamp-2">${escapeHtml(val.text)}</p>
+        </button>
+      `).join('');
+      panel.querySelectorAll('.journal-history-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedDateStr = btn.dataset.jdate;
+          renderTodayView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+    }
+
+    // ---- MONTH VIEW ----
+    function renderMonthView() {
+      const year = state.config.year;
+      const m = selectedMonth;
+      const totalDays = daysInMonth(year, m);
+      const weeks = getWeeksForMonth(year, m);
+      const mm = computeMonthMetrics(year, m);
+
+      const bar = document.getElementById('monthSelectorBar');
+      bar.innerHTML = MONTH_SHORT.map((label, idx) => `
+        <button data-month="${idx}" class="month-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+          idx === m ? 'tab-active' : 'text-sub hover:text-main'
+        }">${label}</button>
+      `).join('');
+      bar.querySelectorAll('.month-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMonth = Number(btn.dataset.month);
+          renderMonthView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+
+      document.getElementById('monthGridTitle').textContent = `${MONTH_NAMES[m].toUpperCase()} ${year}`;
+      document.getElementById('monthGreenDaysCount').textContent = mm.greenDays;
+
+      document.getElementById('sideMonthName').textContent = `${MONTH_NAMES[m].toUpperCase()} · OVERALL SCORE`;
+      document.getElementById('sideMonthScore').textContent = fmtPct(mm.total);
+      const sg = document.getElementById('sideMonthGrade');
+      sg.textContent = mm.grade.label;
+      sg.className = `inline-block text-[11px] font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wide ${mm.grade.bg} ${mm.grade.text}`;
+
+      document.getElementById('sideAreaList').innerHTML = ['mind', 'body', 'career', 'ai'].map(area => {
+        const meta = AREA_META[area];
+        const val = mm[area];
+        const ag = mm.areaGrades[area];
+        return `
+          <div class="p-3 rounded-2xl glass-inner space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase ${meta.text}">${meta.label}</span>
+              <span class="text-sm font-black text-main">${fmtPct(val)}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-400/20 overflow-hidden">
+              <div class="h-full rounded-full ${meta.bar}" style="width: ${Math.min(100, val)}%"></div>
+            </div>
+            <div class="text-[10px] font-bold uppercase ${ag.text}">${ag.label}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sideWeekList').innerHTML = weeks.map(wk => {
+        const wm = computeWeekMetrics(year, m, wk);
+        return `
+          <div class="p-2.5 rounded-2xl glass-inner flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-main">Week ${wk.num}</p>
+              <p class="text-[10px] font-medium text-muted">${MONTH_SHORT[m]} ${wk.start}–${wk.end}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-black text-main">${fmtPct(wm.total)}</p>
+              <span class="inline-block text-[9px] font-extrabold px-2 py-0.5 rounded-full ${wm.grade.bg} ${wm.grade.text}">${wm.grade.label}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const table = document.getElementById('monthMatrixTable');
+      let html = '<thead><tr><th class="sticky left-0 z-10 sticky-cell px-3 py-2 text-left text-[11px] font-extrabold text-muted uppercase rounded-tl-xl min-w-[165px] border-b border-div">Daily Habits</th>';
+      for (const wk of weeks) {
+        const span = wk.end - wk.start + 1;
+        html += `<th colspan="${span}" class="px-1 py-1.5 text-center text-[10px] font-extrabold text-white uppercase tracking-wider ${wk.color} border-l border-white/25">Week ${wk.num}</th>`;
+      }
+      html += '</tr><tr class="border-b border-div"><th class="sticky left-0 z-10 sticky-cell px-3 py-1.5 text-left text-[11px] font-bold text-muted">' + MONTH_SHORT[m] + ' ' + year + '</th>';
+      for (let d = 1; d <= totalDays; d++) {
+        const iso = formatDateISO(year, m, d);
+        const isGreen = getDailyPulse(iso) >= 5;
+        const dow = DAY_LETTERS[new Date(year, m, d).getDay()];
+        html += `
+          <th class="px-0.5 py-1.5 text-center ${isGreen ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300' : 'text-sub'} border-l border-div">
+            <div class="text-[11px] font-extrabold leading-tight">${d}</div>
+            <div class="text-[9px] font-semibold opacity-70">${dow}</div>
+          </th>
+        `;
+      }
+      html += '</tr></thead><tbody>';
+
+      for (const area of ['mind', 'body', 'career']) {
+        const meta = AREA_META[area];
+        const habits = state.config.habits.filter(h => h.area === area);
+        html += `<tr><td colspan="${totalDays + 1}" class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${meta.soft} ${meta.text}">${meta.label} · ${state.config.weights[area]}%</td></tr>`;
+        for (const h of habits) {
+          html += `<tr class="border-b border-div">`;
+          html += `<td class="sticky left-0 z-10 sticky-cell px-3 py-1.5 text-xs font-semibold text-main whitespace-nowrap border-r border-div" title="${escapeHtml(h.tip)}">${escapeHtml(h.name)}</td>`;
+          for (let d = 1; d <= totalDays; d++) {
+            const iso = formatDateISO(year, m, d);
+            const checked = !!(state.ticks[iso] && state.ticks[iso][h.id]);
+            html += `
+              <td class="p-0.5 text-center border-l border-div">
+                <button data-date="${iso}" data-habit="${h.id}" class="matrix-cell habit-dot-cell rounded-lg flex items-center justify-center mx-auto ${
+                  checked ? `${meta.bar} text-white shadow-sm` : 'glass-inner'
+                }" aria-label="${escapeHtml(h.name)} on ${iso}">
+                  ${checked ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}
+                </button>
+              </td>
+            `;
+          }
+          html += '</tr>';
+        }
+      }
+
+      const mKey = monthKey(year, m);
+      const aiChecked = !!state.aiMonths[mKey];
+      html += `
+        <tr><td colspan="${totalDays + 1}" class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider bg-violet-500/15 text-violet-600 dark:text-violet-300">AI · ${state.config.weights.ai}% (1 tick per month)</td></tr>
+        <tr>
+          <td class="sticky left-0 z-10 sticky-cell px-3 py-2 text-xs font-semibold text-main border-r border-div">${escapeHtml(state.config.aiHabitName)}</td>
+          <td colspan="${totalDays}" class="px-3 py-2">
+            <button id="btnMatrixAiToggle" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition inline-flex items-center gap-2 ${
+              aiChecked ? 'bg-violet-600 text-white shadow-sm' : 'glass-inner text-violet-600 dark:text-violet-300'
+            }">
+              <span>${aiChecked ? '● Completed for ' + MONTH_NAMES[m] : '○ Mark AI Tool Added for ' + MONTH_NAMES[m]}</span>
+              ${state.aiNotes[mKey] ? `<span class="opacity-80 font-medium">(${escapeHtml(state.aiNotes[mKey])})</span>` : ''}
+            </button>
+          </td>
+        </tr>
+      `;
+      html += '</tbody>';
+      table.innerHTML = html;
+
+      table.querySelectorAll('.matrix-cell').forEach(btn => {
+        btn.addEventListener('click', () => toggleHabitTick(btn.dataset.date, btn.dataset.habit));
+      });
+      const matrixAiBtn = document.getElementById('btnMatrixAiToggle');
+      if (matrixAiBtn) matrixAiBtn.addEventListener('click', () => toggleAiMonth(year, m));
+
+      renderDailyPulseChart(year, m, totalDays);
+    }
+
+    function renderDailyPulseChart(year, monthIndex, totalDays) {
+      const ctx = document.getElementById('dailyPulseChart').getContext('2d');
+      const isDark = state.config.theme === 'dark';
+      const labels = [], data = [], bgColors = [];
+      for (let d = 1; d <= totalDays; d++) {
+        labels.push(String(d));
+        const p = getDailyPulse(formatDateISO(year, monthIndex, d));
+        data.push(p);
+        bgColors.push(p >= 5 ? 'rgba(16, 185, 129, 0.88)' : (isDark ? 'rgba(139, 92, 246, 0.55)' : 'rgba(99, 102, 241, 0.45)'));
+      }
+      if (dailyPulseChartInstance) dailyPulseChartInstance.destroy();
+      dailyPulseChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Daily Habits', data, backgroundColor: bgColors, borderRadius: 6, borderSkipped: false }] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (c) => `${c.parsed.y} / 8 habits ${c.parsed.y >= 5 ? '(Green Day)' : ''}` } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 8, ticks: { stepSize: 2, color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 } }, grid: { color: isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.18)' } },
+            x: { grid: { display: false }, ticks: { color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // ---- YEAR VIEW ----
+    function renderYearView() {
+      const year = state.config.year;
+      const ym = computeYearMetrics(year);
+      const isDark = state.config.theme === 'dark';
+
+      document.getElementById('yearViewHeading').textContent = `${year} Year Score`;
+      document.getElementById('yearOverallScore').textContent = fmtPct(ym.total);
+      const yg = document.getElementById('yearOverallGrade');
+      yg.textContent = ym.grade.label;
+      yg.className = `inline-block text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wide ${ym.grade.bg} ${ym.grade.text}`;
+      document.getElementById('yearGreenTotal').textContent = `${ym.totalGreen} Green Day${ym.totalGreen === 1 ? '' : 's'} in ${year}`;
+
+      document.getElementById('yearAreaCards').innerHTML = ['mind', 'body', 'career', 'ai'].map(area => {
+        const meta = AREA_META[area];
+        const score = ym[area];
+        const ag = ym.areaGrades[area];
+        const habitRows = area === 'ai'
+          ? `<div class="flex items-center justify-between text-xs"><span class="text-sub font-medium truncate">${escapeHtml(state.config.aiHabitName)}</span><span class="font-bold text-main">${fmtPct(score)}</span></div>`
+          : state.config.habits.filter(h => h.area === area).map(h => `
+              <div class="flex items-center justify-between text-xs"><span class="text-sub font-medium truncate">${escapeHtml(h.name)}</span><span class="font-bold text-main">${fmtPct(ym.habitYearScores[h.id])}</span></div>
+            `).join('');
+
+        return `
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${meta.soft} ${meta.text}">${meta.label} · ${state.config.weights[area]}%</span>
+              <span class="text-2xl font-black text-main">${fmtPct(score)}</span>
+            </div>
+            <div class="space-y-2 py-1">${habitRows}</div>
+            <div class="pt-2 border-t border-div">
+              <span class="inline-block text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase ${ag.bg} ${ag.text}">${ag.label}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tbody = document.getElementById('yearMonthTableBody');
+      tbody.innerHTML = ym.months.map((mm, idx) => `
+        <tr data-open-month="${idx}" class="year-month-row hover:bg-slate-500/10 cursor-pointer transition">
+          <td class="py-2 pr-2 font-bold text-main flex items-center gap-1">${MONTH_NAMES[idx]} <span class="text-muted">→</span></td>
+          <td class="py-2 px-1.5 text-right font-semibold text-sub">${fmtPct(mm.mind)}</td>
+          <td class="py-2 px-1.5 text-right font-semibold text-sub">${fmtPct(mm.body)}</td>
+          <td class="py-2 px-1.5 text-right font-semibold text-sub">${fmtPct(mm.career)}</td>
+          <td class="py-2 px-1.5 text-right font-semibold text-sub">${fmtPct(mm.ai)}</td>
+          <td class="py-2 pl-2 text-right font-black text-main">${fmtPct(mm.total)}</td>
+        </tr>
+      `).join('');
+      tbody.querySelectorAll('.year-month-row').forEach(row => {
+        row.addEventListener('click', () => {
+          selectedMonth = Number(row.dataset.openMonth);
+          activeTab = 'month';
+          renderAll();
+        });
+      });
+
+      const ctx = document.getElementById('yearTrendChart').getContext('2d');
+      if (yearTrendChartInstance) yearTrendChartInstance.destroy();
+      yearTrendChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: MONTH_SHORT,
+          datasets: [
+            {
+              label: 'Total Score %',
+              data: ym.months.map(m => Math.round(m.total)),
+              borderColor: isDark ? '#a78bfa' : '#0f172a',
+              backgroundColor: isDark ? 'rgba(167,139,250,0.14)' : 'rgba(15,23,42,0.08)',
+              borderWidth: 3, fill: true, tension: 0.35, pointRadius: 4
+            },
+            {
+              label: 'Career %',
+              data: ym.months.map(m => Math.round(m.career)),
+              borderColor: '#10b981', borderWidth: 2, borderDash: [4, 4], tension: 0.35, pointRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: isDark ? '#cbd5e1' : '#334155', boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: true, suggestedMax: 120, ticks: { callback: v => v + '%', color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 } }, grid: { color: isDark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.18)' } },
+            x: { grid: { display: false }, ticks: { color: isDark ? '#94a3b8' : '#64748b', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // ---- AI ARSENAL VIEW ----
+    function renderArsenalView() {
+      const currentPersona = state.config.persona || 'all';
+      document.getElementById('arsenalCountPill').textContent = `${state.aiCatalog.length} Tools · ${state.adoptedTools.length} In Your Arsenal`;
+
+      const pBar = document.getElementById('personaFilterBar');
+      pBar.innerHTML = PERSONAS.map(p => `
+        <button data-persona="${p.id}" class="persona-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+          currentPersona === p.id ? 'tab-active' : 'glass-inner text-sub hover:text-main'
+        }">${p.label}</button>
+      `).join('');
+      pBar.querySelectorAll('.persona-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.config.persona = btn.dataset.persona;
+          saveState();
+          renderArsenalView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+
+      const adoptedBtn = document.getElementById('btnFilterAdopted');
+      adoptedBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+        arsenalOnlyAdopted ? 'tab-active' : 'glass-pill text-sub hover:text-main'
+      }`;
+
+      // Filter & sort (Sponsored first, then newest daily pick)
+      const q = arsenalSearchQuery.trim().toLowerCase();
+      const filtered = state.aiCatalog
+        .filter(t => {
+          if (currentPersona !== 'all' && !(t.personas || []).includes(currentPersona)) return false;
+          if (arsenalOnlyAdopted && !state.adoptedTools.includes(t.id)) return false;
+          if (q) {
+            const hay = `${t.name} ${t.category} ${t.useCase} ${(t.pros || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (b.sponsored ? 1 : 0) - (a.sponsored ? 1 : 0) || String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')));
+
+      const grid = document.getElementById('arsenalToolsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full glass rounded-3xl p-8 text-center space-y-2">
+            <p class="font-bold text-sm text-main">No AI tools match this filter yet.</p>
+            <p class="text-xs text-muted">Try switching personas or click <strong>Add Daily Tool</strong> to curate a new one.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const adopted = state.adoptedTools.includes(t.id);
+        const personaBadges = (t.personas || []).map(pid => {
+          const p = PERSONAS.find(x => x.id === pid);
+          return p ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full glass-inner text-sub">${p.label}</span>` : '';
+        }).join('');
+
+        const prosList = (t.pros || []).map(pro => `
+          <li class="flex items-start gap-1.5 text-xs text-sub">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5"></i>
+            <span>${escapeHtml(pro)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between gap-4 ${t.sponsored ? 'ring-1 ring-amber-400/60' : ''}">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    ${t.sponsored ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-amber-950">★ Featured Partner</span>' : ''}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">${escapeHtml(t.category || 'AI Tool')}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-sub">${escapeHtml(t.pricing || 'Freemium')}</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-main">${escapeHtml(t.name)}</h3>
+                </div>
+                <button data-edit-tool="${t.id}" class="edit-tool-btn p-1.5 rounded-xl glass-inner text-muted hover:text-main" title="Edit tool">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              <div class="glass-inner rounded-2xl p-3">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-muted mb-0.5">Best Use</p>
+                <p class="text-xs font-medium text-main leading-relaxed">${escapeHtml(t.useCase)}</p>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-muted">Key Advantages</p>
+                <ul class="space-y-1">${prosList}</ul>
+              </div>
+
+              <div class="flex flex-wrap gap-1 pt-1">${personaBadges}</div>
+            </div>
+
+            <div class="pt-3 border-t border-div space-y-2">
+              <div class="flex items-center justify-between text-[10px] text-muted font-semibold">
+                <span>Daily Pick · ${escapeHtml(t.dateAdded || '2027-01-01')}</span>
+                ${t.coupon ? `<button data-coupon="${escapeHtml(t.coupon)}" class="copy-coupon-btn px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-300 font-extrabold hover:bg-amber-500/25">Code: ${escapeHtml(t.coupon)}</button>` : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button data-adopt-tool="${t.id}" class="adopt-tool-btn py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  adopted
+                    ? 'bg-emerald-500 text-white shadow-sm'
+                    : 'glass-inner text-main hover:scale-[1.02]'
+                }">
+                  <i data-lucide="${adopted ? 'check' : 'bookmark-plus'}" class="w-3.5 h-3.5"></i>
+                  ${adopted ? 'In Arsenal' : 'Adopt Tool'}
+                </button>
+                <a href="${escapeHtml(t.url || '#')}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  Try Tool <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.adopt-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleAdoptTool(btn.dataset.adoptTool));
+      });
+      grid.querySelectorAll('.edit-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => openAiToolModal(btn.dataset.editTool));
+      });
+      grid.querySelectorAll('.copy-coupon-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyTextFallback(btn.dataset.coupon, `Coupon "${btn.dataset.coupon}" copied!`));
+      });
+    }
+
+    // ==================== AI TOOL CURATOR MODAL ====================
+    function openAiToolModal(toolId = null) {
+      const tool = toolId ? state.aiCatalog.find(t => t.id === toolId) : null;
+      document.getElementById('aiToolModalTitle').textContent = tool ? `Edit ${tool.name}` : 'Add Daily AI Tool';
+      document.getElementById('editToolId').value = tool ? tool.id : '';
+      document.getElementById('toolNameInput').value = tool ? tool.name : '';
+      document.getElementById('toolCategoryInput').value = tool ? tool.category : '';
+      document.getElementById('toolPricingInput').value = tool ? tool.pricing : 'Freemium';
+      document.getElementById('toolDateInput').value = tool ? (tool.dateAdded || selectedDateStr) : selectedDateStr;
+      document.getElementById('toolSponsoredInput').checked = !!(tool && tool.sponsored);
+      document.getElementById('toolUseInput').value = tool ? tool.useCase : '';
+      document.getElementById('toolProsInput').value = tool ? (tool.pros || []).join('\n') : '';
+      document.getElementById('toolUrlInput').value = tool ? tool.url : '';
+      document.getElementById('toolCouponInput').value = tool ? (tool.coupon || '') : '';
+
+      const delBtn = document.getElementById('btnDeleteAiTool');
+      delBtn.classList.toggle('hidden', !tool);
+
+      const selectedPersonas = tool ? (tool.personas || []) : ['students', 'developers'];
+      document.getElementById('toolPersonasCheckboxes').innerHTML = PERSONAS.filter(p => p.id !== 'all').map(p => `
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-inner cursor-pointer font-semibold text-main">
+          <input type="checkbox" value="${p.id}" class="tool-persona-cb accent-violet-600" ${selectedPersonas.includes(p.id) ? 'checked' : ''} />
+          ${p.label}
+        </label>
+      `).join('');
+
+      const modal = document.getElementById('modalAiTool');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeAiToolModal() {
+      const modal = document.getElementById('modalAiTool');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== CUSTOMIZE MODAL ====================
+    function openCustomizeModal() {
+      document.getElementById('inputAppName').value = state.config.appName;
+      document.getElementById('inputYear').value = String(state.config.year);
+      document.getElementById('inputSponsorContact').value = state.config.sponsorContact || '';
+      document.getElementById('wMind').value = state.config.weights.mind;
+      document.getElementById('wBody').value = state.config.weights.body;
+      document.getElementById('wCareer').value = state.config.weights.career;
+      document.getElementById('wAi').value = state.config.weights.ai;
+      updateWeightTotalBadge();
+
+      document.getElementById('customHabitsList').innerHTML = state.config.habits.map((h, i) => `
+        <div class="grid grid-cols-12 gap-2 items-center glass-inner p-2 rounded-xl">
+          <span class="col-span-2 text-[10px] font-extrabold uppercase ${AREA_META[h.area].text}">${AREA_META[h.area].label}</span>
+          <input data-hidx="${i}" class="habit-name-input col-span-7 px-2.5 py-1.5 rounded-lg glass-input text-xs font-semibold" value="${escapeHtml(h.name)}" />
+          <div class="col-span-3 flex items-center gap-1">
+            <input data-hidx="${i}" type="number" min="1" max="7" class="habit-target-input w-full px-2 py-1.5 rounded-lg glass-input text-xs font-bold text-center" value="${h.targetPerWeek}" />
+            <span class="text-[10px] text-muted font-semibold">d/w</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('clearConfirmBox').classList.add('hidden');
+      const modal = document.getElementById('modalCustomize');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('modalCustomize');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateWeightTotalBadge() {
+      const sum =
+        (Number(document.getElementById('wMind').value) || 0) +
+        (Number(document.getElementById('wBody').value) || 0) +
+        (Number(document.getElementById('wCareer').value) || 0) +
+        (Number(document.getElementById('wAi').value) || 0);
+      const badge = document.getElementById('weightTotalBadge');
+      badge.textContent = `Total: ${sum}%`;
+      badge.className = sum === 100 ? 'text-xs font-extrabold text-emerald-500' : 'text-xs font-extrabold text-rose-500';
+      return sum;
+    }
+
+    // ==================== SHARE CARD GENERATOR ====================
+    function openShareModal() {
+      const modal = document.getElementById('modalShare');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderShareCard();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('modalShare');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderShareCard() {
+      const btnM = document.getElementById('shareScopeMonth');
+      const btnY = document.getElementById('shareScopeYear');
+      btnM.className = `flex-1 py-2 rounded-xl text-xs font-bold border transition ${shareScope === 'month' ? 'tab-active border-transparent' : 'glass-inner text-sub'}`;
+      btnY.className = `flex-1 py-2 rounded-xl text-xs font-bold border transition ${shareScope === 'year' ? 'tab-active border-transparent' : 'glass-inner text-sub'}`;
+
+      const canvas = document.getElementById('shareCardCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const isDark = state.config.theme === 'dark';
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      if (isDark) {
+        grad.addColorStop(0, '#070b14');
+        grad.addColorStop(0.5, '#111827');
+        grad.addColorStop(1, '#091521');
+      } else {
+        grad.addColorStop(0, '#f8fafc');
+        grad.addColorStop(0.5, '#eef2ff');
+        grad.addColorStop(1, '#ecfdf5');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const drawBlob = (x, y, r, color) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      };
+      drawBlob(120, 90, 230, isDark ? 'rgba(244,63,94,0.28)' : 'rgba(244,63,94,0.18)');
+      drawBlob(790, 110, 250, isDark ? 'rgba(139,92,246,0.32)' : 'rgba(139,92,246,0.2)');
+      drawBlob(740, 460, 230, isDark ? 'rgba(16,185,129,0.26)' : 'rgba(16,185,129,0.18)');
+
+      ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.84)';
+      roundRect(ctx, 44, 40, W - 88, H - 80, 32);
+      ctx.fill();
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const year = state.config.year;
+      const metrics = shareScope === 'month' ? computeMonthMetrics(year, selectedMonth) : computeYearMetrics(year);
+      const sb = computeStreaksAndBadges(year);
+      const periodTitle = shareScope === 'month' ? `${MONTH_NAMES[selectedMonth].toUpperCase()} ${year}` : `${year} YEAR OVERVIEW`;
+      const greenCount = shareScope === 'month' ? metrics.greenDays : metrics.totalGreen;
+
+      ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+      ctx.font = '800 30px Inter, sans-serif';
+      ctx.fillText(state.config.appName || 'QuadPulse', 82, 102);
+
+      ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+      ctx.font = '700 16px Inter, sans-serif';
+      ctx.fillText(`${periodTitle}  ·  🔥 ${sb.bestStreak}d Best Streak`, 82, 130);
+
+      ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : '#d1fae5';
+      roundRect(ctx, W - 265, 76, 182, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = isDark ? '#6ee7b7' : '#065f46';
+      ctx.font = '800 15px Inter, sans-serif';
+      ctx.fillText(`● ${greenCount} Green Days`, W - 242, 101);
+
+      ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
+      ctx.font = '900 92px Inter, sans-serif';
+      ctx.fillText(fmtPct(metrics.total), 82, 248);
+
+      ctx.fillStyle = metrics.grade.hex;
+      ctx.font = '800 20px Inter, sans-serif';
+      ctx.fillText(metrics.grade.label, 84, 286);
+
+      const areas = [
+        { key: 'mind', label: 'MIND', val: metrics.mind, color: '#f43f5e' },
+        { key: 'body', label: 'BODY', val: metrics.body, color: '#f59e0b' },
+        { key: 'career', label: 'CAREER', val: metrics.career, color: '#10b981' },
+        { key: 'ai', label: 'AI', val: metrics.ai, color: '#8b5cf6' }
+      ];
+      const startY = 335, colW = 350;
+      areas.forEach((a, idx) => {
+        const col = idx % 2, row = Math.floor(idx / 2);
+        const x = 82 + col * (colW + 36), y = startY + row * 72;
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#334155';
+        ctx.font = '800 15px Inter, sans-serif';
+        ctx.fillText(`${a.label} (${state.config.weights[a.key]}%)`, x, y);
+
+        ctx.fillStyle = isDark ? '#ffffff' : '#0f172a';
+        ctx.font = '800 16px Inter, sans-serif';
+        const pctTxt = fmtPct(a.val);
+        ctx.fillText(pctTxt, x + colW - ctx.measureText(pctTxt).width, y);
+
+        ctx.fillStyle = isDark ? 'rgba(148,163,184,0.2)' : '#e2e8f0';
+        roundRect(ctx, x, y + 12, colW, 14, 7);
+        ctx.fill();
+
+        ctx.fillStyle = a.color;
+        roundRect(ctx, x, y + 12, Math.max(8, Math.min(1, a.val / 100) * colW), 14, 7);
+        ctx.fill();
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // ==================== UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastInner').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyTextFallback(text, successMsg = 'Copied to clipboard!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => legacyCopy(text, successMsg));
+      } else {
+        legacyCopy(text, successMsg);
+      }
+    }
+
+    function legacyCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); }
+      catch (e) { showToast('Could not copy automatically.'); }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => { activeTab = btn.dataset.tab; renderAll(); });
+    });
+
+    document.getElementById('btnThemeToggle').addEventListener('click', () => {
+      applyTheme(state.config.theme === 'dark' ? 'light' : 'dark');
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btnGoToMonth').addEventListener('click', () => { activeTab = 'month'; renderAll(); });
+    document.getElementById('btnStartTracking').addEventListener('click', () => { activeTab = 'today'; renderAll(); });
+    document.getElementById('btnOpenArsenalFromToday').addEventListener('click', () => { activeTab = 'arsenal'; renderAll(); });
+
+    document.getElementById('todayDatePicker').addEventListener('change', (e) => {
+      if (e.target.value) { selectedDateStr = e.target.value; renderTodayView(); if (typeof lucide !== 'undefined') lucide.createIcons(); }
+    });
+    document.getElementById('btnPrevDay').addEventListener('click', () => shiftSelectedDate(-1));
+    document.getElementById('btnNextDay').addEventListener('click', () => shiftSelectedDate(1));
+
+    function shiftSelectedDate(delta) {
+      const [y, m, d] = selectedDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      if (dt.getFullYear() === state.config.year) {
+        selectedDateStr = formatDateISO(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        renderTodayView();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      } else {
+        showToast(`Stay within ${state.config.year} (change year in Settings).`);
+      }
+    }
+
+    // Journal listeners
+    document.getElementById('dailyJournalInput').addEventListener('input', (e) => {
+      if (!state.journals[selectedDateStr]) state.journals[selectedDateStr] = { text: '', mood: '' };
+      state.journals[selectedDateStr].text = e.target.value;
+      saveState();
+      const sb = computeStreaksAndBadges(state.config.year);
+      document.getElementById('journalCountBadge').textContent = sb.journalCount;
+      renderJournalHistory();
+    });
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!state.journals[selectedDateStr]) state.journals[selectedDateStr] = { text: '', mood: '' };
+        state.journals[selectedDateStr].mood = state.journals[selectedDateStr].mood === btn.dataset.mood ? '' : btn.dataset.mood;
+        saveState();
+        renderTodayView();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      });
+    });
+
+    document.getElementById('btnToggleJournalHistory').addEventListener('click', () => {
+      document.getElementById('journalHistoryPanel').classList.toggle('hidden');
+    });
+
+    document.getElementById('btnAiMonthlyToggle').addEventListener('click', () => toggleAiMonth(state.config.year, selectedMonth));
+    document.getElementById('aiToolNote').addEventListener('input', (e) => {
+      state.aiNotes[monthKey(state.config.year, selectedMonth)] = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('btnLoadDemo').addEventListener('click', () => {
+      const y = state.config.year, m = selectedMonth;
+      const samplePatterns = [
+        ['walk', 'attention', 'reading', 'fitness', 'sleep', 'food', 'depth'],
+        ['walk', 'attention', 'reading', 'sleep', 'food', 'depth', 'breadth'],
+        ['walk', 'attention', 'reading', 'fitness', 'sleep', 'food', 'depth'],
+        ['walk', 'attention', 'reading', 'sleep', 'depth'],
+        ['walk', 'attention', 'reading', 'fitness', 'sleep', 'food', 'depth', 'breadth'],
+        ['walk', 'attention', 'reading', 'fitness', 'food', 'depth', 'breadth'],
+        ['walk', 'attention', 'reading', 'sleep', 'food']
+      ];
+      for (let d = 1; d <= 7; d++) {
+        const iso = formatDateISO(y, m, d);
+        state.ticks[iso] = {};
+        samplePatterns[d - 1].forEach(hid => { state.ticks[iso][hid] = true; });
+      }
+      state.aiMonths[monthKey(y, m)] = true;
+      state.aiNotes[monthKey(y, m)] = 'Cursor AI + NotebookLM';
+      state.journals[formatDateISO(y, m, 1)] = { mood: 'focused', text: 'Shipped deep work sprint early and hit my first Green Day of 2027!' };
+      saveState();
+      renderAll();
+      showToast(`Sample Week 1 + Journal loaded for ${MONTH_NAMES[m]}!`);
+    });
+
+    // AI Arsenal listeners
+    document.getElementById('arsenalSearch').addEventListener('input', (e) => {
+      arsenalSearchQuery = e.target.value;
+      renderArsenalView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnFilterAdopted').addEventListener('click', () => {
+      arsenalOnlyAdopted = !arsenalOnlyAdopted;
+      renderArsenalView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnAddAiTool').addEventListener('click', () => openAiToolModal(null));
+    document.getElementById('btnCloseAiTool').addEventListener('click', closeAiToolModal);
+
+    document.getElementById('btnSaveAiTool').addEventListener('click', () => {
+      const name = document.getElementById('toolNameInput').value.trim();
+      const useCase = document.getElementById('toolUseInput').value.trim();
+      if (!name || !useCase) { showToast('Please enter Tool Name and Primary Use Case.'); return; }
+
+      const personas = Array.from(document.querySelectorAll('.tool-persona-cb:checked')).map(cb => cb.value);
+      const pros = document.getElementById('toolProsInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const editId = document.getElementById('editToolId').value;
+      const toolObj = {
+        id: editId || `tool-${Date.now()}`,
+        name,
+        category: document.getElementById('toolCategoryInput').value.trim() || 'AI Tool',
+        pricing: document.getElementById('toolPricingInput').value,
+        personas: personas.length ? personas : ['students', 'developers', 'creators', 'founders', 'freelancers'],
+        useCase,
+        pros: pros.length ? pros : ['Boosts daily workflow speed'],
+        url: document.getElementById('toolUrlInput').value.trim() || '#',
+        coupon: document.getElementById('toolCouponInput').value.trim().toUpperCase(),
+        sponsored: document.getElementById('toolSponsoredInput').checked,
+        dateAdded: document.getElementById('toolDateInput').value || selectedDateStr
+      };
+
+      if (editId) {
+        const idx = state.aiCatalog.findIndex(t => t.id === editId);
+        if (idx >= 0) state.aiCatalog[idx] = toolObj;
+      } else {
+        state.aiCatalog.unshift(toolObj);
+      }
+      saveState();
+      closeAiToolModal();
+      renderArsenalView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      showToast(editId ? `${name} updated!` : `${name} added to Daily AI Arsenal!`);
+    });
+
+    document.getElementById('btnDeleteAiTool').addEventListener('click', () => {
+      const editId = document.getElementById('editToolId').value;
+      if (!editId) return;
+      state.aiCatalog = state.aiCatalog.filter(t => t.id !== editId);
+      state.adoptedTools = state.adoptedTools.filter(id => id !== editId);
+      saveState();
+      closeAiToolModal();
+      renderArsenalView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      showToast('Tool removed from AI Arsenal.');
+    });
+
+    document.getElementById('btnExportArsenal').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.aiCatalog, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `quadpulse_ai_arsenal_${selectedDateStr}.json`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('AI Arsenal catalog exported!');
+    });
+
+    document.getElementById('inputImportArsenal').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const arr = JSON.parse(reader.result);
+          if (!Array.isArray(arr)) throw new Error('Invalid');
+          state.aiCatalog = arr;
+          saveState();
+          renderArsenalView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+          showToast(`Imported ${arr.length} AI tools!`);
+        } catch (err) {
+          showToast('Invalid AI Arsenal JSON.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Sponsor modal listeners
+    document.getElementById('btnSponsorTool').addEventListener('click', () => {
+      document.getElementById('sponsorContactDisplay').value = state.config.sponsorContact || 'partners@quadpulse.app';
+      const m = document.getElementById('modalSponsor');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnCloseSponsor').addEventListener('click', () => {
+      const m = document.getElementById('modalSponsor');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('btnCopySponsorContact').addEventListener('click', () => {
+      copyTextFallback(document.getElementById('sponsorContactDisplay').value, 'Sponsor contact copied!');
+    });
+
+    // Customize modal listeners
+    document.getElementById('btnCustomize').addEventListener('click', openCustomizeModal);
+    document.getElementById('btnCloseCustomize').addEventListener('click', closeCustomizeModal);
+    document.querySelectorAll('.weight-input').forEach(inp => inp.addEventListener('input', updateWeightTotalBadge));
+
+    document.getElementById('btnSaveCustomize').addEventListener('click', () => {
+      if (updateWeightTotalBadge() !== 100) { showToast('Area weights must add up to 100%.'); return; }
+      const newYear = Number(document.getElementById('inputYear').value) || 2027;
+      state.config.appName = document.getElementById('inputAppName').value.trim() || 'QuadPulse';
+      state.config.year = newYear;
+      state.config.sponsorContact = document.getElementById('inputSponsorContact').value.trim() || 'partners@quadpulse.app';
+      state.config.weights = {
+        mind: Number(document.getElementById('wMind').value) || 0,
+        body: Number(document.getElementById('wBody').value) || 0,
+        career: Number(document.getElementById('wCareer').value) || 0,
+        ai: Number(document.getElementById('wAi').value) || 0
+      };
+      document.querySelectorAll('.habit-name-input').forEach(inp => {
+        const idx = Number(inp.dataset.hidx);
+        if (state.config.habits[idx]) state.config.habits[idx].name = inp.value.trim() || state.config.habits[idx].name;
+      });
+      document.querySelectorAll('.habit-target-input').forEach(inp => {
+        const idx = Number(inp.dataset.hidx);
+        if (state.config.habits[idx]) state.config.habits[idx].targetPerWeek = Math.min(7, Math.max(1, Number(inp.value) || 1));
+      });
+      if (!selectedDateStr.startsWith(String(newYear))) { selectedDateStr = `${newYear}-01-01`; selectedMonth = 0; }
+      saveState();
+      closeCustomizeModal();
+      renderAll();
+      showToast('Settings saved!');
+    });
+
+    document.getElementById('btnResetPreset').addEventListener('click', () => {
+      const keepTheme = state.config.theme;
+      state.config = deepClone(DEFAULT_CONFIG);
+      state.config.theme = keepTheme;
+      selectedDateStr = `${state.config.year}-01-01`;
+      selectedMonth = 0;
+      saveState();
+      openCustomizeModal();
+      renderAll();
+      showToast('Restored classic 2027 Tracker preset.');
+    });
+
+    document.getElementById('btnClearDataPrompt').addEventListener('click', () => document.getElementById('clearConfirmBox').classList.remove('hidden'));
+    document.getElementById('btnCancelClear').addEventListener('click', () => document.getElementById('clearConfirmBox').classList.add('hidden'));
+    document.getElementById('btnConfirmClear').addEventListener('click', () => {
+      state.ticks = {}; state.aiMonths = {}; state.aiNotes = {}; state.journals = {};
+      saveState();
+      document.getElementById('clearConfirmBox').classList.add('hidden');
+      renderAll();
+      showToast('All ticks & journal notes cleared.');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(state.config.appName || 'quadpulse').toLowerCase().replace(/\s+/g, '_')}_${state.config.year}_backup.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Full backup downloaded!');
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.config || !imported.ticks) throw new Error('Invalid');
+          state = {
+            config: { ...deepClone(DEFAULT_CONFIG), ...imported.config },
+            ticks: imported.ticks || {},
+            aiMonths: imported.aiMonths || {},
+            aiNotes: imported.aiNotes || {},
+            journals: imported.journals || {},
+            aiCatalog: Array.isArray(imported.aiCatalog) ? imported.aiCatalog : deepClone(DEFAULT_AI_CATALOG),
+            adoptedTools: Array.isArray(imported.adoptedTools) ? imported.adoptedTools : []
+          };
+          applyTheme(state.config.theme || 'light');
+          saveState();
+          closeCustomizeModal();
+          renderAll();
+          showToast('Backup imported successfully!');
+        } catch (err) {
+          showToast('Invalid backup JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Share modal listeners
+    document.getElementById('btnShareCard').addEventListener('click', openShareModal);
+    document.getElementById('btnCloseShare').addEventListener('click', closeShareModal);
+    document.getElementById('shareScopeMonth').addEventListener('click', () => { shareScope = 'month'; renderShareCard(); });
+    document.getElementById('shareScopeYear').addEventListener('click', () => { shareScope = 'year'; renderShareCard(); });
+    document.getElementById('btnDownloadCard').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = document.getElementById('shareCardCanvas').toDataURL('image/png');
+      a.download = `${(state.config.appName || 'quadpulse').toLowerCase().replace(/\s+/g, '_')}_scorecard.png`;
+      a.click();
+      showToast('Score card PNG downloaded!');
+    });
+    document.getElementById('btnCopySummary').addEventListener('click', () => {
+      const year = state.config.year;
+      const m = shareScope === 'month' ? computeMonthMetrics(year, selectedMonth) : computeYearMetrics(year);
+      const sb = computeStreaksAndBadges(year);
+      const title = shareScope === 'month' ? `${MONTH_NAMES[selectedMonth]} ${year}` : `${year} Year`;
+      const green = shareScope === 'month' ? m.greenDays : m.totalGreen;
+      const text = `${state.config.appName} — ${title}\nScore: ${fmtPct(m.total)} (${m.grade.label})\nMind: ${fmtPct(m.mind)} | Body: ${fmtPct(m.body)} | Career: ${fmtPct(m.career)} | AI: ${fmtPct(m.ai)}\nGreen Days: ${green} | Best Streak: ${sb.bestStreak}d`;
+      copyTextFallback(text, 'Summary copied to clipboard!');
+    });
+
+    ['modalCustomize', 'modalShare', 'modalAiTool', 'modalSponsor'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+      });
+    });
+
+    // ---- GROWTH HUB VIEW (AI ANALYTICS DAILY PICKS + RESOURCES) ----
+    function renderGrowthView() {
+      const year = state.config.year;
+      const mm = computeMonthMetrics(year, selectedMonth);
+      // AI Analytics: identify weakest daily pillar to tailor daily recommendations
+      const pillarScores = [
+        { key: 'mind', label: 'Mind', score: mm.mind, cats: ['mental', 'psychological'] },
+        { key: 'body', label: 'Body', score: mm.body, cats: ['fitness'] },
+        { key: 'career', label: 'Career', score: mm.career, cats: ['financial', 'career'] }
+      ].sort((a, b) => a.score - b.score);
+      const focusPillar = pillarScores[0];
+
+      const todaySeed = Number(selectedDateStr.replace(/-/g, '')) + growthSeedOffset;
+      document.getElementById('growthDateBadge').textContent = `Refreshed for ${selectedDateStr}`;
+      document.getElementById('growthAiInsight').textContent =
+        `AI Analytics recommends boosting ${focusPillar.label} (${fmtPct(focusPillar.score)} this month) — today's spotlight blends Indian & Global creators tailored to your current pace.`;
+
+      // Deterministic daily pick rotation prioritizing focusPillar + 1 Indian + 1 Global
+      const catalog = state.growthCatalog || [];
+      const prioritized = [
+        ...catalog.filter(r => focusPillar.cats.includes(r.category)),
+        ...catalog.filter(r => !focusPillar.cats.includes(r.category))
+      ];
+      const picks = [];
+      for (let i = 0; i < Math.min(3, prioritized.length); i++) {
+        const idx = (todaySeed + i * 2) % prioritized.length;
+        const item = prioritized[idx];
+        if (!picks.find(p => p.id === item.id)) picks.push(item);
+      }
+      for (const item of prioritized) {
+        if (picks.length >= 3) break;
+        if (!picks.find(p => p.id === item.id)) picks.push(item);
+      }
+
+      document.getElementById('growthDailySpotlight').innerHTML = picks.map(r => `
+        <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer" class="glass-inner rounded-2xl p-3.5 hover:scale-[1.01] transition flex flex-col justify-between gap-2 border-l-4 border-l-emerald-500">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase">
+              <span class="text-emerald-600 dark:text-emerald-300">${escapeHtml(r.type)} · ${r.region === 'indian' ? '🇮🇳 Indian' : '🌍 Global'}</span>
+              <span class="text-muted">${escapeHtml(r.category)}</span>
+            </div>
+            <h4 class="font-extrabold text-sm text-main mt-1 line-clamp-1">${escapeHtml(r.title)}</h4>
+            <p class="text-[11px] font-semibold text-muted">${escapeHtml(r.author)}</p>
+          </div>
+          <p class="text-[11px] text-sub line-clamp-2">${escapeHtml(r.takeaway)}</p>
+        </a>
+      `).join('');
+
+      // Category Filter Pills
+      const catBar = document.getElementById('growthCatFilterBar');
+      catBar.innerHTML = GROWTH_CATEGORIES.map(c => `
+        <button data-gcat="${c.id}" class="gcat-pill px-3.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+          growthCategory === c.id ? 'tab-active' : 'glass-inner text-sub hover:text-main'
+        }">${c.label}</button>
+      `).join('');
+      catBar.querySelectorAll('.gcat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          growthCategory = btn.dataset.gcat;
+          renderGrowthView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+
+      document.getElementById('growthSavedCount').textContent = state.savedGrowth.length;
+      const savedBtn = document.getElementById('btnGrowthSavedOnly');
+      savedBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${growthSavedOnly ? 'tab-active' : 'glass-pill text-sub hover:text-main'}`;
+
+      // Filter full list
+      const filtered = catalog.filter(r => {
+        if (growthCategory !== 'all' && r.category !== growthCategory) return false;
+        if (growthRegion !== 'all' && r.region !== growthRegion) return false;
+        if (growthType !== 'all' && r.type !== growthType) return false;
+        if (growthSavedOnly && !state.savedGrowth.includes(r.id)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('growthResourcesGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full glass rounded-3xl p-8 text-center text-xs text-muted">No resources match this filter. Try switching filters or adding one!</div>';
+        return;
+      }
+
+      const typeColors = {
+        Book: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+        Podcast: 'bg-violet-500/15 text-violet-700 dark:text-violet-300',
+        YouTube: 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+      };
+
+      grid.innerHTML = filtered.map(r => {
+        const saved = state.savedGrowth.includes(r.id);
+        return `
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${typeColors[r.type] || 'glass-inner text-sub'}">${escapeHtml(r.type)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full glass-inner text-sub">${r.region === 'indian' ? '🇮🇳 Indian' : '🌍 Global'}</span>
+                </div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-muted">${escapeHtml(r.category)}</span>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-main leading-snug">${escapeHtml(r.title)}</h3>
+                <p class="text-xs font-semibold text-muted mt-0.5">${escapeHtml(r.author)}</p>
+              </div>
+              <p class="text-xs text-sub leading-relaxed">${escapeHtml(r.takeaway)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-div grid grid-cols-2 gap-2">
+              <button data-save-gr="${r.id}" class="save-gr-btn py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                saved ? 'bg-emerald-500 text-white shadow-sm' : 'glass-inner text-main hover:scale-[1.02]'
+              }">
+                <i data-lucide="${saved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
+                ${saved ? 'Saved' : 'Save'}
+              </button>
+              <a href="${escapeHtml(r.url || '#')}" target="_blank" rel="noopener noreferrer" class="py-2 rounded-xl bg-slate-900 dark:bg-violet-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition hover:opacity-90">
+                Open <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.save-gr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveGr;
+          const idx = state.savedGrowth.indexOf(id);
+          if (idx >= 0) { state.savedGrowth.splice(idx, 1); showToast('Removed from Saved Library.'); }
+          else { state.savedGrowth.push(id); showToast('Saved to your Growth Library!'); }
+          saveState();
+          renderGrowthView();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+    }
+
+    // Growth Hub listeners
+    document.getElementById('btnRefreshGrowthPicks').addEventListener('click', () => {
+      growthSeedOffset++;
+      renderGrowthView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      showToast('Daily AI picks refreshed!');
+    });
+    document.getElementById('growthRegionSelect').addEventListener('change', (e) => {
+      growthRegion = e.target.value; renderGrowthView(); if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('growthTypeSelect').addEventListener('change', (e) => {
+      growthType = e.target.value; renderGrowthView(); if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnGrowthSavedOnly').addEventListener('click', () => {
+      growthSavedOnly = !growthSavedOnly; renderGrowthView(); if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnAddGrowthRes').addEventListener('click', () => {
+      const m = document.getElementById('modalGrowthRes');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('btnCloseGrowthRes').addEventListener('click', () => {
+      const m = document.getElementById('modalGrowthRes');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('btnSaveGrowthRes').addEventListener('click', () => {
+      const title = document.getElementById('grTitle').value.trim();
+      const author = document.getElementById('grAuthor').value.trim();
+      const takeaway = document.getElementById('grTakeaway').value.trim();
+      if (!title || !author || !takeaway) { showToast('Please fill Title, Author, and Key Takeaway.'); return; }
+      state.growthCatalog.unshift({
+        id: `gr-${Date.now()}`,
+        title, author,
+        category: document.getElementById('grCategory').value,
+        type: document.getElementById('grType').value,
+        region: document.getElementById('grRegion').value,
+        takeaway,
+        url: document.getElementById('grUrl').value.trim() || '#',
+        affiliateTag: 'Curated'
+      });
+      saveState();
+      ['grTitle', 'grAuthor', 'grTakeaway', 'grUrl'].forEach(id => { document.getElementById(id).value = ''; });
+      const m = document.getElementById('modalGrowthRes');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      renderGrowthView();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      showToast(`${title} added to Growth Hub!`);
+    });
+    document.getElementById('modalGrowthRes').addEventListener('click', (e) => {
+      if (e.target.id === 'modalGrowthRes') { e.target.classList.add('hidden'); e.target.classList.remove('flex'); }
+    });
+
+    // ==================== LIVE JSON FEED SYNC & PWA REGISTRATION ====================
+    async function syncRemoteCatalogs() {
+      try {
+        const [aiRes, grRes] = await Promise.allSettled([
+          fetch('./ai-tools.json?t=' + Date.now()),
+          fetch('./growth-picks.json?t=' + Date.now())
+        ]);
+        let updated = false;
+        if (aiRes.status === 'fulfilled' && aiRes.value.ok) {
+          const remoteAi = await aiRes.value.json();
+          if (Array.isArray(remoteAi) && remoteAi.length) {
+            const localCustom = (state.aiCatalog || []).filter(t => !remoteAi.some(r => r.id === t.id) && String(t.id).startsWith('tool-17'));
+            state.aiCatalog = [...localCustom, ...remoteAi];
+            updated = true;
+          }
+        }
+        if (grRes.status === 'fulfilled' && grRes.value.ok) {
+          const remoteGr = await grRes.value.json();
+          if (Array.isArray(remoteGr) && remoteGr.length) {
+            const localCustom = (state.growthCatalog || []).filter(r => !remoteGr.some(x => x.id === r.id) && String(r.id).startsWith('gr-17'));
+            state.growthCatalog = [...localCustom, ...remoteGr];
+            updated = true;
+          }
+        }
+        if (updated) {
+          saveState();
+          renderAll();
+        }
+      } catch (e) {
+        // Offline or local preview: gracefully keeps built-in catalogs
+      }
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Initial Render
+    renderAll();
+    syncRemoteCatalogs();
+  </script>
+</body>
+</html>

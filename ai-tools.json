@@ -1,0 +1,128 @@
+[
+  {
+    "id": "tool-notebooklm",
+    "name": "NotebookLM",
+    "category": "Study & Research",
+    "pricing": "Free",
+    "personas": [
+      "students",
+      "founders",
+      "creators"
+    ],
+    "useCase": "Turn PDFs, lecture notes, and YouTube links into grounded summaries, flashcards, and audio overviews.",
+    "pros": [
+      "Cites exact passages from your uploaded sources",
+      "Audio Overviews let you revise while walking",
+      "Zero hallucination drift outside your documents"
+    ],
+    "url": "https://notebooklm.google.com",
+    "coupon": "",
+    "sponsored": false,
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "tool-cursor",
+    "name": "Cursor AI",
+    "category": "AI Code Editor",
+    "pricing": "Freemium",
+    "personas": [
+      "developers",
+      "students",
+      "freelancers"
+    ],
+    "useCase": "Write, refactor, and debug full-stack codebases with multi-file AI editing and inline terminal agents.",
+    "pros": [
+      "Understands entire project repositories",
+      "Tab-autocomplete predicts multi-line edits accurately",
+      "Cuts prototype-to-ship time by 3x-5x"
+    ],
+    "url": "https://www.cursor.com",
+    "coupon": "QUADPULSE",
+    "sponsored": true,
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "tool-n8n",
+    "name": "n8n Automation",
+    "category": "AI Agents & Workflows",
+    "pricing": "Freemium",
+    "personas": [
+      "developers",
+      "founders",
+      "freelancers"
+    ],
+    "useCase": "Build visual AI agent pipelines connecting WhatsApp, Gmail, Sheets, and LLMs for client services or micro-SaaS.",
+    "pros": [
+      "Self-hostable with 400+ app integrations",
+      "Native AI Agent & webhook nodes",
+      "High-margin service skill for freelancers & agencies"
+    ],
+    "url": "https://n8n.io",
+    "coupon": "AUTOMATE27",
+    "sponsored": true,
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "tool-perplexity",
+    "name": "Perplexity",
+    "category": "AI Search Engine",
+    "pricing": "Freemium",
+    "personas": [
+      "students",
+      "founders",
+      "creators",
+      "freelancers"
+    ],
+    "useCase": "Real-time web research with live citations, market comparisons, and deep-research briefings in seconds.",
+    "pros": [
+      "Direct cited answers instead of 10 blue links",
+      "Great for competitive audits and academic literature checks",
+      "Clean mobile app for quick fact-checking"
+    ],
+    "url": "https://www.perplexity.ai",
+    "coupon": "",
+    "sponsored": false,
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "tool-elevenlabs",
+    "name": "ElevenLabs",
+    "category": "Voice & Audio AI",
+    "pricing": "Freemium",
+    "personas": [
+      "creators",
+      "founders"
+    ],
+    "useCase": "Generate ultra-realistic voiceovers, multilingual dubbing, and sound effects for reels, YouTube, and ads.",
+    "pros": [
+      "Natural pacing and emotion across 29+ languages",
+      "Instant voice cloning for consistent creator branding",
+      "Strong partner affiliate program for curators"
+    ],
+    "url": "https://elevenlabs.io",
+    "coupon": "VOICE20",
+    "sponsored": false,
+    "dateAdded": "2027-01-01"
+  },
+  {
+    "id": "tool-gamma",
+    "name": "Gamma App",
+    "category": "Pitch Decks & Docs",
+    "pricing": "Freemium",
+    "personas": [
+      "founders",
+      "students",
+      "freelancers"
+    ],
+    "useCase": "Turn rough notes or outlines into polished client pitch decks, proposals, and web-ready presentations.",
+    "pros": [
+      "Generates responsive layouts in under 60 seconds",
+      "Exports cleanly to PDF or PowerPoint",
+      "Ideal for agency proposals and college seminars"
+    ],
+    "url": "https://gamma.app",
+    "coupon": "",
+    "sponsored": false,
+    "dateAdded": "2027-01-01"
+  }
+]

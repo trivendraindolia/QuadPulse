@@ -1,0 +1,17 @@
+{
+  "name": "QuadPulse \u2014 2027 Habit & AI Growth Tracker",
+  "short_name": "QuadPulse",
+  "description": "Mind, Body, Career & AI habit tracker with Daily AI Arsenal and Life Improvement Hub.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a14",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

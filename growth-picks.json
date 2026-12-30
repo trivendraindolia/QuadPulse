@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gr-huberman",
+    "title": "Huberman Lab \u2014 Science of Focus & Sleep",
+    "author": "Dr. Andrew Huberman",
+    "category": "fitness",
+    "type": "Podcast",
+    "region": "global",
+    "takeaway": "Evidence-based protocols for morning sunlight, dopamine control, deep sleep, and physical recovery.",
+    "url": "https://www.youtube.com/@hubermanlab",
+    "affiliateTag": "Free Podcast"
+  },
+  {
+    "id": "gr-rajshamani",
+    "title": "Figuring Out \u2014 Business, Wealth & Mindset",
+    "author": "Raj Shamani",
+    "category": "financial",
+    "type": "Podcast",
+    "region": "indian",
+    "takeaway": "Actionable Indian founder stories, personal finance frameworks, and career-building conversations.",
+    "url": "https://www.youtube.com/@rajshamani",
+    "affiliateTag": "Indian Top Pick"
+  },
+  {
+    "id": "gr-himeesh",
+    "title": "Mental Clarity, Confidence & Habits",
+    "author": "Him-eesh Madaan",
+    "category": "mental",
+    "type": "YouTube",
+    "region": "indian",
+    "takeaway": "Practical Hindi/Hinglish breakdowns on overcoming procrastination, public speaking, and mental resilience.",
+    "url": "https://www.youtube.com/@himeeshmadaan",
+    "affiliateTag": "Indian Top Pick"
+  },
+  {
+    "id": "gr-atomic",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "psychological",
+    "type": "Book",
+    "region": "global",
+    "takeaway": "The definitive blueprint for 1% daily compounding, habit stacking, and designing an effortless environment.",
+    "url": "https://www.amazon.in/s?k=Atomic+Habits+James+Clear",
+    "affiliateTag": "Book Affiliate"
+  },
+  {
+    "id": "gr-psychmoney",
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "category": "financial",
+    "type": "Book",
+    "region": "global",
+    "takeaway": "Timeless lessons on wealth behavior, compounding patience, and avoiding status-driven financial traps.",
+    "url": "https://www.amazon.in/s?k=The+Psychology+of+Money+Morgan+Housel",
+    "affiliateTag": "Book Affiliate"
+  },
+  {
+    "id": "gr-deepwork",
+    "title": "Deep Work: Rules for Focused Success",
+    "author": "Cal Newport",
+    "category": "career",
+    "type": "Book",
+    "region": "global",
+    "takeaway": "Master distraction-free Depth blocks so you outperform peers in coding, studying, and client delivery.",
+    "url": "https://www.amazon.in/s?k=Deep+Work+Cal+Newport",
+    "affiliateTag": "Book Affiliate"
+  },
+  {
+    "id": "gr-warikoo",
+    "title": "Personal Finance & Career Clarity for 20s",
+    "author": "Ankur Warikoo",
+    "category": "financial",
+    "type": "YouTube",
+    "region": "indian",
+    "takeaway": "Clear Indian tax, SIP investing, freelancing pricing, and time-management frameworks for students & young builders.",
+    "url": "https://www.youtube.com/@warikoo",
+    "affiliateTag": "Indian Top Pick"
+  },
+  {
+    "id": "gr-chrisw",
+    "title": "Modern Wisdom \u2014 Human Psychology & Drive",
+    "author": "Chris Williamson",
+    "category": "psychological",
+    "type": "Podcast",
+    "region": "global",
+    "takeaway": "Deep conversations with psychologists, athletes, and thinkers on discipline, anxiety, and modern ambition.",
+    "url": "https://www.youtube.com/@ChrisWillx",
+    "affiliateTag": "Global Podcast"
+  },
+  {
+    "id": "gr-jeetselal",
+    "title": "Science-Backed Training & Nutrition",
+    "author": "Jeet Selal (Himalayan Stallion)",
+    "category": "fitness",
+    "type": "YouTube",
+    "region": "indian",
+    "takeaway": "No-nonsense Indian diet, calisthenics/gym form guides, and sustainable muscle & strength programming.",
+    "url": "https://www.youtube.com/@JeetSelalAesthetics",
+    "affiliateTag": "Indian Fitness"
+  },
+  {
+    "id": "gr-naval",
+    "title": "The Almanack of Naval Ravikant",
+    "author": "Eric Jorgenson / Naval",
+    "category": "mental",
+    "type": "Book",
+    "region": "global",
+    "takeaway": "Leverage code, media, and specific knowledge to build wealth and long-term peace of mind.",
+    "url": "https://www.navalmanack.com",
+    "affiliateTag": "Free / Book"
+  }
+]
