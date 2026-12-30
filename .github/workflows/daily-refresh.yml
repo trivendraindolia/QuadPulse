@@ -1,0 +1,29 @@
+name: Daily AI Arsenal & Growth Hub Refresh
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-catalogs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run daily AI curation script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/daily_refresh.py
+
+      - name: Commit and push daily updates
+        run: |
+          git config user.name "QuadPulse Bot"
+          git config user.email "bot@quadpulse.app"
+          git add ai-tools.json growth-picks.json
+          git diff --staged --quiet || git commit -m "chore: daily AI Arsenal & Growth Hub refresh ($(date -u +'%Y-%m-%d'))"
+          git push
